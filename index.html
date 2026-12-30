@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="fa"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>جزوه یکپارچه برنامه‌نویسی کامپیوتر - مهندسی بهداشت حرفه‌ای</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap');
+:root{
+  --ink:#1b2b3a; --muted:#5b6f80; --primary:#0f5c78; --primary-d:#0a3d52; --primary-l:#e4f1f6;
+  --accent:#d99a2b; --accent-l:#fdf3dc; --green:#2f855a; --green-l:#e6f5ec; --red:#c0392b;
+  --line:#d6e3ea; --bg:#eef3f6; --card:#fff; --code:#0f1b2d;
+  --mono:"JetBrains Mono","Cascadia Code",Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:2.05;font-size:16px}
+main{max-width:900px;margin:-28px auto 40px;background:var(--card);border-radius:20px;padding:12px 38px 34px;box-shadow:0 14px 40px #0a3d5226;position:relative}
+p{margin:.6em 0}
+a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:4px}
+b{color:var(--primary-d)}
+
+/* cover */
+.cover{background:radial-gradient(circle at 15% 20%,#1b7fa3 0,transparent 45%),radial-gradient(circle at 90% 90%,#d99a2b55 0,transparent 40%),linear-gradient(135deg,#0a3d52,#0f5c78 60%,#16809e);color:#fff;text-align:center;padding:64px 20px 80px}
+.cover-in{max-width:760px;margin:auto}
+.logo{width:74px;height:74px;margin:0 auto 18px;border-radius:20px;background:#ffffff1f;border:1px solid #ffffff55;display:flex;align-items:center;justify-content:center;font:700 28px var(--mono);direction:ltr;color:#ffe2a6}
+.cover h1{margin:.1em 0;font-size:2.5rem;font-weight:800;color:#fff;line-height:1.5}
+.cover .sub{font-size:1.1rem;color:#d7edf5;margin:0 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:26px}
+.chip{font-style:normal;font-size:.92rem;background:#ffffff1f;border:1px solid #ffffff55;border-radius:999px;padding:3px 16px;line-height:1.9}
+.who{display:inline-block;text-align:right;background:#ffffff17;border:1px solid #ffffff44;border-radius:14px;padding:10px 24px;line-height:2}
+.who b{color:#ffe2a6}.who span{font-size:.9rem;color:#d7edf5}
+
+/* headings */
+h2{margin:2.4em 0 .9em;padding:12px 22px;border-radius:14px;color:#fff;font-size:1.35rem;font-weight:800;background:linear-gradient(90deg,var(--primary-d),var(--primary));box-shadow:0 6px 16px #0f5c7833;line-height:1.8}
+h2 .en{color:#ffe2a6}
+main>h2:first-child{margin-top:1.2em}
+h3{margin:1.9em 0 .6em;padding-right:14px;border-right:5px solid var(--accent);color:var(--primary-d);font-size:1.13rem;font-weight:700;line-height:1.8}
+.en,.enb{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap;font-family:var(--mono);font-size:.9em}
+td .en,td .enb{font-size:.88em}
+h2 .en,h3 .en{font-family:inherit;font-size:1em}
+.enb{white-space:normal;font-family:inherit;font-size:1em}
+.chip .en{font-family:inherit}
+
+/* goal, summary, note, answer */
+.goal{background:linear-gradient(90deg,#f3f9fc,var(--primary-l));border:1px solid #bcd9e5;border-right:6px solid var(--primary);border-radius:12px;padding:8px 18px;margin:14px 0 18px}
+.goal>b{display:block;color:var(--primary);font-size:.95rem}.goal p{margin:.1em 0 .3em}
+.sum{background:var(--green-l);border:1px solid #bfe3cd;border-right:6px solid var(--green);border-radius:12px;padding:8px 20px 10px;margin:26px 0}
+.sum>b{color:var(--green);font-size:1.02rem}.sum ul{margin:.3em 0 0;padding-right:20px}.sum li{margin:.1em 0}
+.note{background:var(--accent-l);border:1px solid #f0d9a0;border-right:6px solid var(--accent);border-radius:12px;padding:8px 18px;margin:14px 0}
+.note::before{content:"توجه";display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:0 10px;margin-left:10px;font-size:.78rem;font-weight:700;line-height:1.7}
+.ans{background:#f2f4fb;border:1px solid #d6dbf0;border-right:6px solid #5b6bc0;border-radius:12px;padding:8px 18px;margin:12px 0}
+.ex{background:#fffdf6;border:1px solid #efe0b2;border-radius:12px;padding:6px 18px;margin:10px 0}
+.exi{padding:7px 0;border-bottom:1px dashed #ecdcae}.exi:last-child{border-bottom:0}
+.formula{direction:ltr;text-align:center;background:linear-gradient(180deg,#f7fbfd,#e8f2f7);border:1px solid #b9d6e3;border-radius:12px;padding:10px 14px;margin:12px 0;font:500 1.05rem var(--mono);color:var(--primary-d);overflow-x:auto}
+
+/* tables */
+.tw{overflow-x:auto;margin:14px 0 18px;border:1px solid var(--line);border-radius:12px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th{background:var(--primary-l);color:var(--primary-d);font-weight:700;text-align:right;padding:8px 12px;border-bottom:2px solid #b7d4e0;white-space:nowrap}
+td{padding:7px 12px;border-bottom:1px solid #e6eef3;vertical-align:top;line-height:1.9}
+tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even) td,tr:nth-child(even) td{background:#f8fbfd}
+td:first-child{font-weight:500}
+
+/* TOC */
+ol.toc{counter-reset:t;list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+ol.toc li{counter-increment:t;background:#f4f9fb;border:1px solid var(--line);border-radius:12px;padding:6px 14px;display:flex;align-items:center;gap:12px;transition:.15s}
+ol.toc li:hover{border-color:var(--primary);background:var(--primary-l);transform:translateY(-1px)}
+ol.toc li::before{content:counter(t,persian);flex:none;width:32px;height:32px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem}
+ol.toc a{color:var(--ink);text-decoration:none;flex:1}
+
+/* ordinary lists */
+main ol,main ul{padding-right:26px}
+main ol{list-style-type:persian}
+main ul{list-style-type:disc}
+main li{margin:.15em 0}
+
+/* code */
+.code{position:relative;direction:ltr;text-align:left;background:var(--code);color:#e6edf7;border-radius:14px;padding:44px 18px 16px;margin:14px 0;overflow-x:auto;font:14px/1.75 var(--mono);white-space:pre;box-shadow:0 6px 18px #0f1b2d33}
+.code::before{content:"";position:absolute;top:0;left:0;right:0;height:34px;background:#18283f;border-radius:14px 14px 0 0}
+.code::after{content:attr(data-lang);position:absolute;top:7px;left:84px;font:600 12px var(--mono);color:#8fb2d1;letter-spacing:.5px}
+.code .dots{position:absolute;top:12px;left:14px;width:10px;height:10px;border-radius:50%;background:#ff5f57;box-shadow:16px 0 #febc2e,32px 0 #28c840}
+.code button{position:absolute;top:5px;right:10px;z-index:2;font:12px Vazirmatn,sans-serif;cursor:pointer;color:#cfe3f3;background:#ffffff14;border:1px solid #ffffff30;border-radius:8px;padding:1px 12px}
+.code button:hover{background:#ffffff2e}
+.code .kw{color:#ff9d6b}.code .str{color:#9be29b}.code .cm{color:#7f93ad;font-style:italic}.code .num{color:#f4d27a}.code .pp{color:#c792ea}
+.out{position:relative;direction:ltr;text-align:left;background:#f1f7fa;border:1px solid var(--line);border-right:5px solid var(--primary);border-radius:12px;padding:30px 16px 10px;margin:-4px 0 16px;font:14px/1.7 var(--mono);white-space:pre;overflow-x:auto;color:#143246}
+.out::before{content:"خروجی";position:absolute;top:5px;right:12px;font:700 11px Vazirmatn,sans-serif;color:var(--primary);direction:rtl}
+li .code{margin:8px 0}
+
+/* figures */
+figure{margin:18px 0;text-align:center;background:#f8fbfc;border:1px solid var(--line);border-radius:14px;padding:14px 10px 8px}
+figure svg{max-width:100%;height:auto}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:6px;line-height:1.8}
+
+footer{max-width:900px;margin:0 auto 40px;padding:0 24px;font-size:.84rem;color:var(--muted);text-align:center}
+.totop{position:fixed;left:18px;bottom:18px;width:42px;height:42px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:1.2rem;box-shadow:0 6px 16px #0f5c7855;z-index:20}
+
+@media (max-width:700px){
+  body{font-size:15px}main{margin:-20px 10px 30px;padding:8px 16px 24px;border-radius:16px}
+  .cover{padding:44px 14px 60px}.cover h1{font-size:1.8rem}
+  ol.toc{grid-template-columns:1fr}h2{font-size:1.15rem;padding:10px 14px}
+}
+@media print{
+  @page{size:A4;margin:16mm 14mm}
+  body{background:#fff;font-size:12.5pt;line-height:1.95;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  main{margin:0;padding:0;box-shadow:none;border-radius:0;max-width:none}
+  .cover{padding:40px 20px 46px;break-after:page}
+  .totop,.code button{display:none}
+  h2{break-before:page;break-after:avoid}main>h2:first-child,main>h2:nth-of-type(2){break-before:auto}
+  h3{break-after:avoid}
+  .code,.out,.formula,figure,.goal,.sum,.note,.ans,tr{break-inside:avoid}
+  .tw{overflow:visible;border-radius:8px}
+  .code{box-shadow:none}
+}
+
+</style><meta content="جزوه فارسی برنامه‌نویسی کامپیوتر ویژه مهندسی بهداشت حرفه‌ای؛ آموزش C++، نصب MSYS2، اجرای برنامه در CMD، کاربردهای بهداشت حرفه‌ای و Python." name="description"/></head><body>
+<header class="cover" id="top"><div class="cover-in">
+<div class="logo">‹/›</div>
+<h1>جزوه برنامه‌نویسی کامپیوتر</h1>
+<p class="sub">ویژه دانشجویان کارشناسی مهندسی بهداشت حرفه‌ای و ایمنی کار</p>
+<div class="chips"><i class="chip">زبان اصلی: <span class="en">C++</span></i><i class="chip">فصل تکمیلی: <span class="en">Python</span></i><i class="chip">۷ فصل آموزشی + راهنمای جامع CMD/MSYS2</i></div>
+<div class="who"><b>مدرس:</b> دکتر محمد صادق لؤلؤ<br/><span>عضو هیئت علمی آمارزیستی، دانشکده علوم پزشکی بهبهان</span></div>
+</div></header>
+<main><h2>منابع و مراجع درس</h2>
+<p>کتاب‌های زیر منابع این جزوه‌اند و برای مطالعه بیشتر و حل تمرین‌های تکمیلی معرفی می‌شوند. مستندات و ابزارهای اینترنتی در پیوست پایانی جزوه (<a href="#webrefs">منابع وب</a>) آمده‌اند.</p>
+<h3>کتاب‌های فارسی</h3>
+<div class="tw"><table><tr><th>کتاب</th><th>نویسنده / ناشر</th><th>کاربرد در درس</th></tr>
+<tr><td>برنامه‌نویسی به زبان <span class="en">C++</span></td><td>عین‌الله جعفرنژاد قمی، انتشارات علوم رایانه</td><td>منبع فارسی زبان <span class="en">C++</span>؛ فصل‌های ۲ تا ۶</td></tr>
+<tr><td>مبانی کامپیوتر و برنامه‌نویسی</td><td>جعفر تنها و مهدی یوسف‌خانی، انتشارات دانشگاه پیام نور</td><td>مبانی رایانه، الگوریتم و برنامه‌نویسی؛ فصل‌های ۱ تا ۳</td></tr>
+<tr><td>برنامه‌نویسی با زبان پایتون</td><td>عین‌الله جعفرنژاد قمی، انتشارات علوم رایانه</td><td>فصل تکمیلی <span class="en">Python</span></td></tr></table></div>
+<h3>کتاب‌های انگلیسی</h3>
+<div class="tw"><table><tr><th>کتاب</th><th>نویسنده / ناشر</th><th>کاربرد در درس</th></tr>
+<tr><td><span class="enb"><i>Programming: Principles and Practice Using C++</i>, 3rd ed.</span></td><td><span class="enb">Bjarne Stroustrup, Addison-Wesley, 2024</span></td><td>آموزش اصولی برنامه‌نویسی از زبان خالق <span class="en">C++</span></td></tr>
+<tr><td><span class="enb"><i>C++ Primer</i>, 5th ed.</span></td><td><span class="enb">Lippman, Lajoie, Moo, Addison-Wesley, 2013</span></td><td>مرجع جامع <span class="en">C++</span> برای مطالعه عمیق‌تر</td></tr>
+<tr><td><span class="enb"><i>Python Crash Course</i>, 3rd ed.</span></td><td><span class="enb">Eric Matthes, No Starch Press, 2023</span></td><td>فصل تکمیلی <span class="en">Python</span></td></tr></table></div>
+<h2>فهرست</h2>
+<ol class="toc"><li><a href="#c1">رایانه و فناوری اطلاعات</a></li><li><a href="#c2">مبانی برنامه‌نویسی</a></li><li><a href="#c3">الگوریتم و فلوچارت</a></li><li><a href="#c4">نصب و اجرای C++ با MSYS2، CMD و VS Code</a></li><li><a href="#c5">الفبای <span class="en">C++</span></a></li><li><a href="#c6">کاربردها در بهداشت حرفه‌ای</a></li><li><a href="#c7">فصل تکمیلی: <span class="en">Python</span></a></li><li><a href="#selftest">خودآزمایی</a></li><li><a href="#answers">پاسخ خودآزمایی و تمرین‌های منتخب</a></li><li><a href="#webrefs">پیوست: منابع وب و ابزارها</a></li></ol>
+<h2 id="c1">فصل ۱: رایانه و فناوری اطلاعات</h2>
+<div class="goal"><b>هدف یادگیری</b><p> توضیح اجزای اصلی رایانه، تفاوت داده و اطلاعات، تشخیص سخت‌افزار از نرم‌افزار و شناخت انواع فایل و پسوند آن‌ها.</p></div>
+<h3>۱-۱ رایانه چیست؟</h3>
+<p><b>رایانه</b> دستگاهی الکترونیکی است که فهرستی از دستورها را می‌گیرد و آن‌ها را دقیقاً به همان ترتیب و بسیار سریع اجرا می‌کند. نکته مهم این است که رایانه «منظور» شما را نمی‌فهمد و فقط همان دستوری را اجرا می‌کند که نوشته شده است. به همین دلیل می‌گویند رایانه «مطیع مطلق» است: هر دستوری را اجرا می‌کند، حتی اگر اشتباه باشد.</p>
+<p><b>مثال:</b> ماشین‌حساب فقط یک کار می‌کند: محاسبه. اما رایانه با عوض‌شدن برنامه‌اش می‌تواند محاسبه کند، جدول بکشد، داده‌های اندازه‌گیری صدا را ثبت کند یا نمودار رسم کند. رایانه مانند کارمندی بسیار سریع و بسیار مطیع است: با دستور روشن عالی کار می‌کند و با دستور مبهم اشتباه می‌کند. <b>برنامه‌نویسی</b> یعنی نوشتن همین دستورهای روشن و بدون ابهام.</p>
+<h3>۱-۲ معماری پایه رایانه</h3>
+<p>هر رایانه، از یک لپ‌تاپ ساده تا یک سرور بزرگ، از چهار بخش اصلی تشکیل می‌شود: <b>ورودی</b> (صفحه‌کلید، ماوس، میکروفون، حسگر)، <b>پردازنده</b> (<span class="en">CPU</span>)، <b>حافظه</b> (<span class="en">RAM</span> و ذخیره‌سازی) و <b>خروجی</b> (صفحه‌نمایش، چاپگر، بلندگو). شکل زیر ارتباط این بخش‌ها را نشان می‌دهد.</p>
+<figure><svg aria-label="اجزای اصلی رایانه" font-family="Vazirmatn,Tahoma,sans-serif" font-size="14" role="img" text-anchor="middle" viewbox="0 0 600 190" xmlns="http://www.w3.org/2000/svg"><defs><marker id="a1" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10z" fill="#0f5c78"></path></marker></defs>
+<g stroke="#0f5c78" stroke-width="1.8">
+<rect fill="#e4f1f6" height="50" rx="12" width="120" x="10" y="70"></rect><rect fill="#0f5c78" height="52" rx="12" width="120" x="240" y="12"></rect>
+<rect fill="#e4f1f6" height="52" rx="12" width="120" x="240" y="126"></rect><rect fill="#e4f1f6" height="50" rx="12" width="120" x="470" y="70"></rect></g>
+<g fill="#16324a"><text x="70" y="100">ورودی</text><text x="300" y="144">حافظه</text><text fill="#4a6b80" font-size="11" x="300" y="158">RAM و ذخیره‌سازی</text><text x="530" y="100">خروجی</text></g>
+<text fill="#fff" font-weight="700" x="300" y="43">پردازنده (CPU)</text>
+<g fill="none" marker-end="url(#a1)" stroke="#0f5c78" stroke-width="2"><path d="M130 95H185V38H240"></path><path d="M360 38H415V95H470"></path></g>
+<path d="M300 66V124" fill="none" marker-end="url(#a1)" marker-start="url(#a1)" stroke="#0f5c78" stroke-width="2"></path></svg>
+<figcaption><b>شکل ۱-۱:</b> اجزای اصلی رایانه و ارتباط آن‌ها (جهت جریان در نمودار از چپ به راست است)</figcaption></figure>
+<h3>۱-۳ داده، پردازش، اطلاعات</h3>
+<p><b>داده</b> مواد خام است (مثلاً پنج عدد اندازه‌گیری صدا). <b>پردازش</b> کاری است که روی داده انجام می‌شود (مثلاً محاسبه میانگین). <b>اطلاعات</b> نتیجه‌ای است که برای تصمیم‌گیری به کار می‌آید (مثلاً «میانگین صدا ۸۵ است و باید بررسی شود»). تفاوت این سه را با چند مثال ببینید:</p>
+<div class="tw"><table><tr><th>داده خام</th><th>پردازش</th><th>اطلاعات نهایی</th></tr>
+<tr><td>۸۲، ۸۸، ۸۵ (دسی‌بل)</td><td>جمع و تقسیم بر تعداد</td><td>میانگین صدا حدود ۸۵ است</td></tr>
+<tr><td>ساعت کار هر کارگر</td><td>جمع ساعت‌ها</td><td>مجموع ساعت کار ایستگاه</td></tr>
+<tr><td>غلظت‌های ۴۰ و ۱۰ <span class="en">ppm</span></td><td>محاسبه <span class="en">TWA</span></td><td>مواجهه وزنی ۲۱٫۲۵ <span class="en">ppm</span></td></tr>
+<tr><td>شدت روشنایی ۴ ایستگاه</td><td>یافتن بیشینه</td><td>ایستگاه ۴ با ۵۱۰ لوکس بالاترین است</td></tr></table></div>
+<figure><svg aria-label="چرخه ورودی، پردازش و خروجی" font-family="Vazirmatn,Tahoma,sans-serif" font-size="14" role="img" text-anchor="middle" viewbox="0 0 560 100" xmlns="http://www.w3.org/2000/svg"><defs><marker id="a2" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10z" fill="#4a6b80"></path></marker></defs>
+<rect fill="#e4f1f6" height="56" rx="12" stroke="#0f5c78" stroke-width="1.8" width="150" x="10" y="22"></rect>
+<rect fill="#fdf0d8" height="56" rx="12" stroke="#c98a1c" stroke-width="1.8" width="150" x="205" y="22"></rect>
+<rect fill="#e3f4ea" height="56" rx="12" stroke="#2f855a" stroke-width="1.8" width="150" x="400" y="22"></rect>
+<g fill="#16324a"><text x="85" y="55">ورودی (داده)</text><text x="280" y="55">پردازش</text><text x="475" y="55">خروجی (اطلاعات)</text></g>
+<path d="M160 50H203M355 50H398" fill="none" marker-end="url(#a2)" stroke="#4a6b80" stroke-width="2"></path></svg>
+<figcaption><b>شکل ۱-۲:</b> چرخه ورودی، پردازش و خروجی</figcaption></figure>
+<h3>۱-۴ سخت‌افزار و نرم‌افزار</h3>
+<p><b>سخت‌افزار</b> هر قطعه فیزیکی رایانه است که می‌توانید لمس کنید (صفحه‌کلید، صفحه‌نمایش، <span class="en">CPU</span>، <span class="en">RAM</span>). <b>نرم‌افزار</b> مجموعه برنامه‌هایی است که سخت‌افزار را هدایت می‌کنند (ویندوز، مرورگر، برنامه‌ای که خودتان می‌نویسید). سخت‌افزار بدون نرم‌افزار کاری از پیش نمی‌برد؛ مانند بدنی که مغز و فرمان ندارد.</p>
+<div class="tw"><table><tr><th>جزء</th><th>وظیفه</th><th>نوع</th></tr>
+<tr><td><span class="en">CPU</span></td><td>اجرای دستورها و انجام محاسبات</td><td>سخت‌افزار</td></tr>
+<tr><td><span class="en">RAM</span></td><td>حافظه موقت؛ با خاموش‌شدن رایانه پاک می‌شود</td><td>سخت‌افزار</td></tr>
+<tr><td>حافظه ذخیره‌سازی (<span class="en">SSD/HDD</span>)</td><td>نگهداری دائمی فایل‌ها</td><td>سخت‌افزار</td></tr>
+<tr><td>سیستم‌عامل</td><td>مدیریت سخت‌افزار و اجرای برنامه‌ها (مثلاً ویندوز)</td><td>نرم‌افزار</td></tr>
+<tr><td>ویرایشگر کد / کامپایلر</td><td>نوشتن و ترجمه برنامه</td><td>نرم‌افزار</td></tr></table></div>
+<p>نرم‌افزارها را می‌توان به چند دسته تقسیم کرد:</p>
+<div class="tw"><table><tr><th>نوع نرم‌افزار</th><th>وظیفه</th><th>مثال</th></tr>
+<tr><td>سیستم‌عامل</td><td>مدیریت منابع و اجرای برنامه‌ها</td><td><span class="en">Windows 11</span>، <span class="en">Ubuntu</span></td></tr>
+<tr><td>نرم‌افزار کاربردی</td><td>انجام کار مشخص برای کاربر</td><td><span class="en">Word</span>، <span class="en">Excel</span>، مرورگر</td></tr>
+<tr><td>ابزار برنامه‌نویسی</td><td>نوشتن، ترجمه و خطایابی کد</td><td><span class="en">VS Code</span>، <span class="en">g++</span>، <span class="en">Python</span></td></tr>
+<tr><td>درایور</td><td>ارتباط سیستم‌عامل با یک قطعه</td><td>درایور چاپگر، درایور کارت گرافیک</td></tr></table></div>
+<h3>۱-۵ واحدهای حافظه</h3>
+<p>حجم داده و ظرفیت حافظه را با واحدهایی می‌سنجند که هرکدام مضربی از واحد قبلی‌اند. در رایانه هر واحد ۱۰۲۴ برابر واحد پیشین است (۲ به توان ۱۰).</p>
+<div class="tw"><table><tr><th>واحد</th><th>معادل</th><th>مثال کاربردی</th></tr>
+<tr><td>بیت (<span class="en">bit</span>)</td><td>کوچک‌ترین واحد؛ ۰ یا ۱</td><td>پاسخ یک پرسش بله/خیر</td></tr>
+<tr><td>بایت (<span class="en">Byte</span>)</td><td>۸ بیت</td><td>یک نویسه انگلیسی مثل <span class="en">A</span></td></tr>
+<tr><td>کیلوبایت (<span class="en">KB</span>)</td><td>۱۰۲۴ بایت</td><td>یک صفحه متن ساده</td></tr>
+<tr><td>مگابایت (<span class="en">MB</span>)</td><td>۱۰۲۴ کیلوبایت</td><td>یک عکس یا فایل صوتی کوتاه</td></tr>
+<tr><td>گیگابایت (<span class="en">GB</span>)</td><td>۱۰۲۴ مگابایت</td><td>یک فیلم کوتاه</td></tr>
+<tr><td>ترابایت (<span class="en">TB</span>)</td><td>۱۰۲۴ گیگابایت</td><td>ظرفیت حافظه ذخیره‌سازی یک لپ‌تاپ</td></tr></table></div>
+<h3>۱-۶ فایل و پسوند</h3>
+<p>نام فایل با پسوند نوع آن را نشان می‌دهد. پسوند بخشی از نام است که بعد از نقطه آخر می‌آید و به سیستم‌عامل و برنامه‌ها می‌گوید با این فایل چطور رفتار کنند. مسیر فایل یعنی آدرس پوشه‌ها تا رسیدن به آن، مثل <span class="en">C:\cpp\hello.cpp</span>.</p>
+<div class="tw"><table><tr><th>پسوند</th><th>نوع</th><th>مثال</th><th>نحوه باز کردن</th></tr>
+<tr><td><span class="en">.cpp</span></td><td>کد منبع <span class="en">C++</span></td><td><span class="en">hello.cpp</span></td><td>ویرایشگر متن یا <span class="en">VS Code</span></td></tr>
+<tr><td><span class="en">.py</span></td><td>کد منبع پایتون</td><td><span class="en">twa.py</span></td><td>ویرایشگر یا <span class="en">IDLE</span></td></tr>
+<tr><td><span class="en">.exe</span></td><td>برنامه اجرایی ویندوز</td><td><span class="en">hello.exe</span></td><td>دوبار کلیک</td></tr>
+<tr><td><span class="en">.txt</span></td><td>متن ساده</td><td><span class="en">data.txt</span></td><td><span class="en">Notepad</span></td></tr>
+<tr><td><span class="en">.csv</span></td><td>جدول داده</td><td><span class="en">noise.csv</span></td><td><span class="en">Excel</span> یا <span class="en">Notepad</span></td></tr>
+<tr><td><span class="en">.docx</span></td><td>سند متنی</td><td><span class="en">report.docx</span></td><td><span class="en">Word</span></td></tr>
+<tr><td><span class="en">.xlsx</span></td><td>صفحه‌گسترده</td><td><span class="en">calc.xlsx</span></td><td><span class="en">Excel</span></td></tr>
+<tr><td><span class="en">.pdf</span></td><td>سند چاپی</td><td><span class="en">booklet.pdf</span></td><td>مرورگر یا <span class="en">PDF reader</span></td></tr>
+<tr><td><span class="en">.zip</span></td><td>بسته فشرده</td><td><span class="en">project.zip</span></td><td>برنامه فشرده‌ساز</td></tr></table></div>
+<p><b>انواع فایل در برنامه‌نویسی:</b> سه دسته اصلی فایل که در این درس با آن‌ها کار می‌کنیم عبارت‌اند از: فایل کد (<span class="en">.cpp</span> و <span class="en">.py</span>)، فایل اجرایی (<span class="en">.exe</span>) و فایل داده (<span class="en">.txt</span> و <span class="en">.csv</span>). فایل <span class="en">.csv</span> را می‌توان با <span class="en">Excel</span> هم باز کرد و برای انتقال داده بین برنامه‌ها بسیار رایج است.</p>
+<h3>۱-۷ کار با ویندوز برای برنامه‌نویسی</h3>
+<ol><li><b>ساخت پوشه:</b> در <span class="en">File Explorer</span> درایو <span class="en">C</span> را باز کنید، راست‌کلیک ← <span class="en">New</span> ← <span class="en">Folder</span> و نام آن را <span class="en">cpp</span> بگذارید. همه فایل‌های این درس را در همین پوشه نگه دارید تا گم نشوند.</li>
+<li><b>دیدن پسوند فایل‌ها:</b> در <span class="en">File Explorer</span> از منوی <span class="en">View</span> گزینه <span class="en">File name extensions</span> را فعال کنید. بدون آن، ممکن است فایل شما در واقع <span class="en">hello.cpp.txt</span> باشد و کامپایل نشود. این یکی از رایج‌ترین اشتباه‌های مبتدیان است.</li>
+<li><b>باز کردن ترمینال در یک پوشه:</b> داخل پوشه، در نوار آدرس بنویسید <span class="en">cmd</span> و <span class="en">Enter</span> بزنید. پنجره <span class="en">Command Prompt</span> در همان مسیر باز می‌شود.</li>
+<li><b>دو دستور مفید ترمینال:</b> <span class="en">dir</span> (نمایش فایل‌های پوشه) و <span class="en">cd</span> (رفتن به پوشه دیگر). مثلاً <span class="en">cd C:\cpp</span>.</li></ol>
+<h3>۱-۸ تمرین</h3>
+<div class="ex"><div class="exi"><b>تمرین ۱:</b> پسوند فایل‌های یک پروژه فرضی اندازه‌گیری صدا را فهرست کنید و مشخص کنید کدام‌یک داده و کدام‌یک اطلاعات است.</div><div class="exi"><b>تمرین ۲:</b> برای هر یک از موارد زیر بگویید سخت‌افزار است یا نرم‌افزار: صفحه‌کلید، ویندوز، مرورگر، <span class="en">RAM</span>، فایل <span class="en">.cpp</span>، کامپایلر.</div><div class="exi"><b>تمرین ۳:</b> اگر فایلی با نام <span class="en">report.csv</span> داشته باشید، با کدام برنامه‌ها می‌توانید آن را باز کنید و چرا؟</div></div>
+<div class="sum"><b>خلاصه فصل ۱</b><ul><li>رایانه دستورها را دقیق و سریع اجرا می‌کند و منظور ما را حدس نمی‌زند.</li><li>چرخه داده ← پردازش ← اطلاعات، اساس همه برنامه‌ها است.</li><li>سخت‌افزار قطعه فیزیکی است و نرم‌افزار برنامه.</li><li>پسوند فایل نوع آن را نشان می‌دهد و نحوه باز کردنش را تعیین می‌کند.</li><li>واحدهای حافظه: بیت، بایت، کیلوبایت، مگابایت، گیگابایت، ترابایت.</li></ul></div>
+<h2 id="c2">فصل ۲: مبانی برنامه‌نویسی</h2>
+<div class="goal"><b>هدف یادگیری</b><p> توضیح مراحل حل مسئله با برنامه، تفاوت کامپایلر و مفسر، شناخت اجزای یک برنامه ساده و آشنایی با انواع خطا.</p></div>
+<h3>۲-۱ برنامه و زبان برنامه‌نویسی</h3>
+<p><b>برنامه</b> فهرستی از دستورهای دقیق برای رایانه است. رایانه فقط <b>زبان ماشین</b> (۰ و ۱) را می‌فهمد؛ ما به زبان برنامه‌نویسی می‌نویسیم و <b>کامپایلر</b> آن را ترجمه می‌کند. برنامه‌نویسی یعنی تبدیل یک مسئله واقعی (مثلاً «میانگین صدا را حساب کن») به دستورهای گام‌به‌گام که رایانه بتواند اجرا کند.</p>
+<figure><svg aria-label="از کد منبع تا اجرا" font-family="Vazirmatn,Tahoma,sans-serif" font-size="14" role="img" text-anchor="middle" viewbox="0 0 600 110" xmlns="http://www.w3.org/2000/svg"><defs><marker id="a3" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10z" fill="#2f855a"></path></marker></defs>
+<g fill="#e3f4ea" stroke="#2f855a" stroke-width="1.8"><rect height="64" rx="12" width="120" x="10" y="20"></rect><rect height="64" rx="12" width="120" x="170" y="20"></rect><rect height="64" rx="12" width="120" x="330" y="20"></rect><rect fill="#2f855a" height="64" rx="12" width="110" x="480" y="20"></rect></g>
+<g fill="#16324a"><text x="70" y="48">کد منبع</text><text font-family="Consolas,monospace" font-size="12" x="70" y="68">.cpp</text>
+<text x="230" y="58">کامپایلر</text><text x="390" y="48">فایل اجرایی</text><text font-family="Consolas,monospace" font-size="12" x="390" y="68">.exe</text></g>
+<text fill="#fff" font-weight="700" x="535" y="58">اجرا</text>
+<path d="M130 52H168M290 52H328M450 52H478" fill="none" marker-end="url(#a3)" stroke="#2f855a" stroke-width="2"></path></svg>
+<figcaption><b>شکل ۲-۱:</b> از کد نوشته‌شده تا برنامه در حال اجرا</figcaption></figure>
+<h3>۲-۲ کامپایلر، مفسر و محیط توسعه</h3>
+<p><b>کامپایلر</b> کل کد را یک‌جا به فایل اجرایی تبدیل می‌کند (<span class="en">C++</span>)؛ <b>مفسر</b> کد را خط‌به‌خط اجرا می‌کند (<span class="en">Python</span>). <b>ویرایشگر</b> برای نوشتن کد است و <b>محیط توسعه (<span class="en">IDE</span>)</b> ویرایشگر را با ابزار اجرا و خطایابی ترکیب می‌کند. تفاوت کامپایلر و مفسر در جدول زیر آمده است:</p>
+<div class="tw"><table><tr><th>ویژگی</th><th>کامپایلر</th><th>مفسر</th></tr>
+<tr><td>نحوه کار</td><td>کل کد را یک‌جا ترجمه می‌کند</td><td>خط‌به‌خط اجرا می‌کند</td></tr>
+<tr><td>خروجی</td><td>فایل اجرایی <span class="en">.exe</span> می‌سازد</td><td>فایل اجرایی جداگانه نمی‌سازد</td></tr>
+<tr><td>سرعت اجرا</td><td>بیشتر</td><td>کمتر</td></tr>
+<tr><td>زمان دیدن خطا</td><td>قبل از اجرا، همه خطاها با هم</td><td>هنگام اجرا، اولین خطا</td></tr>
+<tr><td>چرخه ویرایش و اجرا</td><td>نیاز به کامپایل مجدد</td><td>سریع، بدون کامپایل</td></tr>
+<tr><td>زبان‌های نمونه</td><td><span class="en">C++, C, Rust</span></td><td><span class="en">Python, JavaScript</span></td></tr></table></div>
+<p>ابزارهای پیشنهادی این درس:</p>
+<div class="tw"><table><tr><th>ابزار</th><th>نوع</th><th>کاربرد</th></tr>
+<tr><td><span class="en">VS Code</span></td><td>ویرایشگر + افزونه</td><td>نوشتن کد، ترمینال داخلی، خطایابی</td></tr>
+<tr><td><span class="en">Code::Blocks</span></td><td>محیط توسعه سبک</td><td><span class="en">C++</span></td></tr>
+<tr><td><span class="en">Dev-C++</span></td><td>محیط توسعه</td><td><span class="en">C++</span> برای مبتدیان</td></tr>
+<tr><td><span class="en">Visual Studio</span></td><td>محیط توسعه کامل</td><td><span class="en">C++</span> حرفه‌ای</td></tr>
+<tr><td><span class="en">IDLE</span></td><td>محیط توسعه پایتون</td><td>پایتون برای مبتدیان</td></tr>
+<tr><td><span class="en">Thonny</span></td><td>محیط توسعه پایتون</td><td>پایتون برای مبتدیان</td></tr></table></div>
+<h3>۲-۳ مراحل حل یک مسئله با برنامه</h3>
+<p>برنامه‌نویسی فقط نوشتن کد نیست؛ پنج مرحله دارد؛ هرچه مرحله‌های نخست دقیق‌تر انجام شوند، مرحله‌های بعد آسان‌تر خواهند بود:</p>
+<ol><li><b>تعریف مسئله:</b> ورودی و خروجی را روشن کنید (مثلاً ورودی: چند اندازه‌گیری صدا؛ خروجی: میانگین). بپرسید «چه چیزی داده می‌شود؟ چه چیزی باید تولید شود؟».</li>
+<li><b>طراحی الگوریتم:</b> شبه‌کد یا فلوچارت (فصل ۳). این مرحله را جدی بگیرید؛ نوشتن الگوریتم روی کاغذ از بسیاری از اشتباه‌ها جلوگیری می‌کند.</li>
+<li><b>کدنویسی:</b> نوشتن برنامه در ویرایشگر، با نام‌گذاری معنادار و توضیح‌های کافی.</li>
+<li><b>کامپایل و اجرا:</b> ساخت فایل اجرایی و اجرای آن.</li>
+<li><b>آزمون و اصلاح:</b> مقایسه خروجی با جواب دستی و رفع خطا. برنامه را با داده‌های عادی و غیرعادی (صفر، منفی، بسیار بزرگ) بیازمایید.</li></ol>
+<h3>۲-۴ سطح زبان‌های برنامه‌نویسی</h3>
+<div class="tw"><table><tr><th>سطح</th><th>ویژگی</th><th>مثال</th></tr>
+<tr><td>زبان ماشین</td><td>فقط ۰ و ۱؛ مستقیم برای <span class="en">CPU</span></td><td>دستورهای دودویی</td></tr>
+<tr><td>اسمبلی</td><td>نام‌های نمادین برای دستورهای ماشین؛ وابسته به نوع <span class="en">CPU</span></td><td><span class="en">MOV, ADD</span></td></tr>
+<tr><td>سطح بالا</td><td>نزدیک به زبان انسان؛ مستقل از سخت‌افزار</td><td><span class="en">C++</span>، <span class="en">Python</span></td></tr></table></div>
+<p>در این درس <span class="en">C++</span> را زبان اصلی قرار داده‌ایم، زیرا سخت‌گیر است و ساختار برنامه را به‌خوبی می‌آموزد؛ در فصل ۷ پایتون را برای مقایسه معرفی می‌کنیم.</p>
+<h3>۲-۵ اجزای یک برنامه ساده</h3>
+<p>در کد زیر، خط‌هایی که با <span class="en">//</span> شروع می‌شوند <b>توضیح</b> (<span class="en">comment</span>) هستند و کامپایلر آن‌ها را نادیده می‌گیرد. جزئیات این کد در فصل ۵ شرح داده می‌شود.</p>
+<div class="code" data-lang="C++"><button onclick="cp(this)">کپی</button>#include &lt;iostream&gt;   // کتابخانه ورودی/خروجی
+using namespace std;
+
+int main() {          // نقطه شروع برنامه
+    cout &lt;&lt; "Hello" &lt;&lt; endl;   // چاپ یک متن
+    return 0;
+}</div>
+<div class="tw"><table><tr><th>خط</th><th>کار</th></tr>
+<tr><td><span class="en">#include &lt;iostream&gt;</span></td><td>وارد کردن کتابخانه ورودی/خروجی</td></tr>
+<tr><td><span class="en">using namespace std;</span></td><td>استفاده از فضای نام استاندارد (تا <span class="en">std::</span> ننویسیم)</td></tr>
+<tr><td><span class="en">int main() { ... }</span></td><td>تابع اصلی؛ اجرای برنامه از اینجا شروع می‌شود</td></tr>
+<tr><td><span class="en">cout &lt;&lt; ...;</span></td><td>چاپ روی صفحه‌نمایش</td></tr>
+<tr><td><span class="en">return 0;</span></td><td>پایان موفق برنامه</td></tr></table></div>
+<h3>۲-۶ تمرین</h3>
+<div class="ex"><div class="exi"><b>تمرین ۱:</b> برای مسئله «محاسبه مجموع ساعت کار پنج کارگر» ورودی، پردازش و خروجی را مشخص کنید و پنج مرحله بالا را برایش بنویسید.</div><div class="exi"><b>تمرین ۲:</b> برای مسئله «بررسی اینکه آیا میانگین صدا از ۸۵ بیشتر است» ورودی و خروجی را مشخص کنید.</div><div class="exi"><b>تمرین ۳:</b> سه تفاوت اصلی کامپایلر و مفسر را بنویسید.</div></div>
+<div class="sum"><b>خلاصه فصل ۲</b><ul><li>برنامه فهرستی از دستورهای دقیق است.</li><li>کد منبع با کامپایلر به فایل اجرایی تبدیل می‌شود.</li><li><span class="en">C++</span> کامپایلری و <span class="en">Python</span> مفسری است.</li><li>مراحل حل مسئله: تعریف، الگوریتم، کدنویسی، کامپایل و اجرا، آزمون.</li><li>هر برنامه یک نقطه شروع (<span class="en">main</span>) دارد و دستورها با <span class="en">;</span> تمام می‌شوند.</li></ul></div>
+<h2 id="c3">فصل ۳: الگوریتم و فلوچارت</h2>
+<div class="goal"><b>هدف یادگیری</b><p> نوشتن الگوریتم ساده با شبه‌کد و فلوچارت، ردیابی دستی آن و شناخت نمادها و خطاهای رایج.</p></div>
+<h3>۳-۱ الگوریتم چیست؟</h3>
+<p><b>الگوریتم</b> دنباله‌ای متناهی، دقیق و بدون ابهام از گام‌ها برای حل یک مسئله است. هر الگوریتم خوب پنج ویژگی دارد:</p>
+<div class="tw"><table><tr><th>ویژگی</th><th>توضیح</th><th>مثال</th></tr>
+<tr><td>ورودی مشخص</td><td>داده‌های اولیه را می‌گیرد</td><td>چند عدد اندازه‌گیری</td></tr>
+<tr><td>خروجی مشخص</td><td>نتیجه روشن تولید می‌کند</td><td>میانگین</td></tr>
+<tr><td>دقت و بدون ابهام</td><td>هر گام فقط یک تفسیر دارد</td><td>«جمع کن» نه «تقریباً جمع کن»</td></tr>
+<tr><td>پایان‌پذیری</td><td>بعد از تعداد متناهی گام تمام می‌شود</td><td>حلقه بی‌نهایت نداشته باشد</td></tr>
+<tr><td>اجراپذیری</td><td>هر گام عملاً انجام‌شدنی است</td><td>«تقسیم بر تعداد» وقتی تعداد صفر نیست</td></tr></table></div>
+<p>سه <b>ساختار پایه</b> در همه الگوریتم‌ها وجود دارد: <b>ترتیبی</b> (اجرای گام‌ها به ترتیب)، <b>انتخابی</b> (اگر... آنگاه... وگرنه) و <b>تکرار</b> (تا وقتی که...). هر الگوریتم پیچیده‌ای را می‌توان با ترکیب همین سه ساختار نوشت.</p>
+<p><b>مثال روزمره:</b> «اگر باران می‌بارد چتر بردار، وگرنه بدون چتر برو.» در اینجا یک ساختار انتخابی داریم. مثال دیگر: «تا وقتی ساعت ۸ نشده، کار کن» یک ساختار تکرار است.</p>
+<h3>۳-۲ نمادهای فلوچارت</h3>
+<p>فلوچارت (نمودار جریان) الگوریتم را به‌صورت تصویری نشان می‌دهد. هر نماد معنای مشخصی دارد:</p>
+<div class="tw"><table><tr><th>شکل</th><th>نام</th><th>کاربرد</th></tr>
+<tr><td>بیضی</td><td>شروع/پایان</td><td>آغاز و پایان الگوریتم</td></tr>
+<tr><td>متوازی‌الاضلاع</td><td>ورودی/خروجی</td><td>خواندن داده یا چاپ نتیجه</td></tr>
+<tr><td>مستطیل</td><td>پردازش</td><td>محاسبه، انتساب، مقداردهی</td></tr>
+<tr><td>لوزی</td><td>تصمیم</td><td>شرط (بله/خیر)</td></tr>
+<tr><td>فلش</td><td>جریان</td><td>ترتیب اجرای گام‌ها</td></tr>
+<tr><td>دایره</td><td>اتصال</td><td>اتصال بخش‌های یک فلوچارت بزرگ</td></tr></table></div>
+<h3>۳-۳ شبه‌کد</h3>
+<p>شبه‌کد شیوه‌ای نیمه‌رسمی برای نوشتن الگوریتم با جمله‌های ساده است. قراردادهای رایج آن در جدول زیر آمده است:</p>
+<div class="tw"><table><tr><th>نماد</th><th>معنی</th></tr>
+<tr><td>بخوان</td><td>ورودی گرفتن</td></tr>
+<tr><td>چاپ کن</td><td>خروجی دادن</td></tr>
+<tr><td>←</td><td>انتساب (مقداردهی)</td></tr>
+<tr><td>اگر ... آنگاه ... وگرنه</td><td>ساختار انتخابی</td></tr>
+<tr><td>تا وقتی که ...</td><td>حلقه با شرط در ابتدا</td></tr>
+<tr><td>برای <span class="en">i</span> از ... تا ...</td><td>حلقه شمارشی</td></tr></table></div>
+<p><b>شبه‌کد مسئله ایمنی صدا:</b></p>
+<ol><li>شروع</li><li>سطح صدا را بخوان</li><li>اگر سطح صدا از آستانه آموزشی بیشتر است، «نیاز به بررسی» را چاپ کن؛ وگرنه «در محدوده» را چاپ کن</li><li>پایان</li></ol>
+<figure><svg aria-label="فلوچارت بررسی تراز صدا" font-family="Vazirmatn,Tahoma,sans-serif" font-size="14" role="img" text-anchor="middle" viewbox="0 0 500 395" xmlns="http://www.w3.org/2000/svg"><defs><marker id="a4" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10z" fill="#16324a"></path></marker></defs>
+<g stroke="#0f5c78" stroke-width="1.8">
+<ellipse cx="240" cy="24" fill="#0f5c78" rx="52" ry="18"></ellipse>
+<polygon fill="#e4f1f6" points="160,70 320,70 300,106 140,106"></polygon>
+<polygon fill="#fdf0d8" points="240,132 360,190 240,248 120,190" stroke="#c98a1c"></polygon>
+<rect fill="#fde4e1" height="38" rx="6" stroke="#c0392b" width="140" x="350" y="270"></rect>
+<rect fill="#e3f4ea" height="38" rx="6" stroke="#2f855a" width="120" x="0" y="270"></rect>
+<ellipse cx="240" cy="362" fill="#0f5c78" rx="52" ry="18"></ellipse></g>
+<g fill="#16324a"><text fill="#fff" font-weight="700" x="240" y="29">شروع</text><text x="230" y="93">خواندن سطح صدا</text>
+<text x="240" y="186">آیا صدا از آستانه</text><text x="240" y="206">بیشتر است؟</text>
+<text x="420" y="294">نیاز به بررسی</text><text x="60" y="294">در محدوده</text><text fill="#fff" font-weight="700" x="240" y="367">پایان</text>
+<text fill="#c0392b" font-size="13" font-weight="700" x="390" y="180">بله</text><text fill="#2f855a" font-size="13" font-weight="700" x="92" y="180">خیر</text></g>
+<g fill="none" stroke="#16324a" stroke-width="1.8"><path d="M240 42V68" marker-end="url(#a4)"></path><path d="M240 106V130" marker-end="url(#a4)"></path>
+<path d="M360 190H420V268" marker-end="url(#a4)"></path><path d="M120 190H60V268" marker-end="url(#a4)"></path>
+<path d="M420 308V336H240M60 308V336H240"></path><path d="M240 336V342" marker-end="url(#a4)"></path></g></svg>
+<figcaption><b>شکل ۳-۱:</b> فلوچارت بررسی تراز صدا. بیضی: شروع/پایان، متوازی‌الاضلاع: ورودی/خروجی، لوزی: تصمیم، مستطیل: پردازش</figcaption></figure>
+<h3>۳-۴ ساختار تکرار و ردیابی دستی</h3>
+<p>شبه‌کد «میانگین داده‌ها تا رسیدن به نشانه پایان (<span class="en">-1</span>)»:</p>
+<ol><li>شروع؛ مجموع = ۰ و تعداد = ۰</li><li>یک عدد بخوان</li><li>تا وقتی عدد برابر <span class="en">-1</span> نیست: عدد را به مجموع اضافه کن، یک واحد به تعداد اضافه کن، عدد بعدی را بخوان</li><li>اگر تعداد بزرگ‌تر از صفر است، مجموع ÷ تعداد را چاپ کن؛ وگرنه «بدون داده» چاپ کن</li><li>پایان</li></ol>
+<p><b>ردیابی دستی</b> (جدول‌کشی مقدار متغیرها در هر گام) راه اصلی آزمودن الگوریتم پیش از کدنویسی است. ورودی‌ها: ۸۰، ۹۰ و <span class="en">-1</span>:</p>
+<div class="tw"><table><tr><th>گام</th><th>عدد خوانده‌شده</th><th>مجموع</th><th>تعداد</th></tr><tr><td>شروع</td><td>—</td><td>۰</td><td>۰</td></tr><tr><td>۱</td><td>۸۰</td><td>۸۰</td><td>۱</td></tr><tr><td>۲</td><td>۹۰</td><td>۱۷۰</td><td>۲</td></tr><tr><td>۳</td><td><span class="en">-1</span></td><td>۱۷۰</td><td>۲</td></tr></table></div>
+<p>خروجی: ۱۷۰ ÷ ۲ = ۸۵. همین الگوریتم در بخش ۵-۷ با <span class="en">while</span> کدنویسی می‌شود.</p>
+<h3>۳-۵ خطاهای رایج در الگوریتم‌نویسی</h3>
+<div class="tw"><table><tr><th>خطا</th><th>توضیح</th><th>مثال</th></tr>
+<tr><td>حلقه بی‌نهایت</td><td>شرط پایان هرگز برقرار نمی‌شود</td><td>فراموشی خواندن عدد جدید در حلقه</td></tr>
+<tr><td>شرط اشتباه</td><td>مقایسه با عملگر غلط</td><td>نوشتن <span class="en">&lt;</span> به‌جای <span class="en">&lt;=</span></td></tr>
+<tr><td>تقسیم بر صفر</td><td>مخرج صفر می‌شود</td><td>میانگین وقتی تعداد صفر است</td></tr>
+<tr><td>مرحله نامشخص</td><td>گام مبهم است</td><td>«اعداد را مرتب کن» بدون گفتن روش</td></tr></table></div>
+<h3>۳-۶ تمرین</h3>
+<div class="ex"><div class="exi"><b>تمرین ۱ (بدون کد):</b> الگوریتم «میانگین سه عدد» و الگوریتم «بررسی مجاز بودن مدت مواجهه» را با شبه‌کد و فلوچارت بنویسید.</div><div class="exi"><b>تمرین ۲:</b> الگوریتم «بیشینه چهار عدد» را با فلوچارت بنویسید و با ورودی ۳۲۰، ۴۵۰، ۲۸۰، ۵۱۰ ردیابی دستی کنید.</div><div class="exi"><b>تمرین ۳:</b> الگوریتم «شمارش تعداد اعداد بزرگ‌تر از ۸۵ در یک فهرست» را بنویسید.</div></div>
+<div class="sum"><b>خلاصه فصل ۳</b><ul><li>الگوریتم: گام‌های دقیق، متناهی و بدون ابهام.</li><li>سه ساختار: ترتیبی، انتخابی، تکرار.</li><li>فلوچارت الگوریتم را تصویری می‌کند؛ نمادها معنای مشخص دارند.</li><li>پیش از کد، شبه‌کد یا فلوچارت بکشید و با ردیابی دستی بیازمایید.</li><li>حلقه بی‌نهایت، شرط اشتباه و تقسیم بر صفر رایج‌ترین خطاها هستند.</li></ul></div>
+<h2 id="c4">فصل ۴: نصب و اجرای محیط <span class="en">C++</span> در ویندوز</h2>
+<div class="goal"><b>هدف یادگیری</b><p>نصب و بررسی کامپایلر، تنظیم مسیر آن در ویندوز، ساخت فایل منبع، کامپایل و اجرای برنامه از طریق CMD و آشنایی با کار در VS Code و رفع خطاهای رایج.</p></div>
+<h3 id="c4-1">۴-۱ ابزارهای موردنیاز و مسیر پیشنهادی</h3>
+<p>در این درس از ویرایشگر <span class="en">Visual Studio Code</span> و کامپایلر <span class="en">g++</span> از بسته <span class="en">MSYS2</span> استفاده می‌کنیم. این ابزارها رایگان‌اند و برای تمرین‌های درس مناسب هستند. وب‌سایت‌های رسمی: <a href="https://code.visualstudio.com/" rel="noopener" target="_blank">دانلود VS Code</a> و <a href="https://www.msys2.org/" rel="noopener" target="_blank">وب‌سایت MSYS2</a>. گزینه‌های جایگزین مانند Code::Blocks و Dev-C++ نیز وجود دارند.</p>
+<ol>
+<li>VS Code را نصب کنید.</li>
+<li>MSYS2 را از وب‌سایت رسمی نصب کنید.</li>
+<li>از منوی Start محیط <span class="en">MSYS2 UCRT64</span> را باز کنید و بسته کامپایلر را نصب کنید:</li>
+</ol>
+<div class="code" data-lang="Terminal"><button onclick="cp(this)">کپی</button>pacman -S mingw-w64-ucrt-x86_64-gcc</div>
+<div class="note"><b>مسیر نمونه در این آموزش:</b> فرض شده MSYS2 در <span class="en">C:\msys64</span> نصب شده و فایل کامپایلر در <span class="en">C:\msys64\ucrt64\bin\g++.exe</span> قرار دارد. اگر هنگام نصب مسیر دیگری انتخاب کرده‌اید، مسیرهای نمونه را با مسیر واقعی سیستم خود جایگزین کنید.</div>
+<h3 id="c4-2">۴-۲ بررسی اولیه کامپایلر در CMD</h3>
+<p>از منوی Start عبارت <span class="en">cmd</span> را جست‌وجو کنید و <span class="en">Command Prompt</span> را باز کنید. سپس دستور زیر را وارد کنید:</p>
+<div class="code" data-lang="Terminal"><button onclick="cp(this)">کپی</button>g++ --version</div>
+<p>اگر اطلاعات نسخه کامپایلر نمایش داده شد، CMD کامپایلر را پیدا کرده است. اگر پیام زیر ظاهر شد، لزوماً به معنی نصب نبودن MSYS2 نیست؛ ممکن است فقط مسیر کامپایلر در متغیر <span class="en">PATH</span> ثبت نشده باشد:</p>
+<div class="out">'g++' is not recognized as an internal or external command,
+operable program or batch file.</div>
+<h3 id="c4-3">۴-۳ بررسی پوشه نصب و وجود فایل g++.exe</h3>
+<p>ابتدا وجود پوشه نصب را بررسی کنید:</p>
+<div class="code" data-lang="Terminal"><button onclick="cp(this)">کپی</button>dir C:\msys64</div>
+<p>سپس وجود فایل اجرایی کامپایلر را بررسی کنید:</p>
+<div class="code" data-lang="Terminal"><button onclick="cp(this)">کپی</button>dir C:\msys64\ucrt64\bin\g++.exe</div>
+<p>اگر فایل <span class="en">g++.exe</span> در خروجی دیده شد، کامپایلر در این مسیر وجود دارد. در این حالت، پیش از نصب دوباره، تنظیم مسیر <span class="en">PATH</span> را بررسی کنید.</p>
+<h3 id="c4-4">۴-۴ تنظیم موقت PATH در CMD</h3>
+<p>برای اینکه فقط در پنجره فعلی CMD مسیر کامپایلر شناخته شود، دستور زیر را دقیقاً وارد کنید:</p>
+<div class="code" data-lang="Terminal"><button onclick="cp(this)">کپی</button>set "PATH=C:\msys64\ucrt64\bin;%PATH%"</div>
+<p>اکنون دوباره نسخه کامپایلر را بررسی کنید:</p>
+<div class="code" data-lang="Terminal"><button onclick="cp(this)">کپی</button>g++ --version</div>
+<div class="note">تنظیم موقت با دستور <span class="en">set</span> فقط در همان پنجره CMD فعال است. پس از بستن پنجره، این تغییر از بین می‌رود و باید دوباره اجرا شود؛ مگر اینکه PATH را به‌صورت دائمی تنظیم کنید.</div>
+<h3 id="c4-5">۴-۵ اجرای مستقیم کامپایلر بدون تنظیم PATH</h3>
+<p>راه جایگزین این است که فایل کامپایلر را با مسیر کامل اجرا کنید:</p>
+<div class="code" data-lang="Terminal"><button onclick="cp(this)">کپی</button>C:\msys64\ucrt64\bin\g++.exe --version</div>
+<p>نمایش اطلاعات نسخه به این معنی است که فایل کامپایلر در مسیر داده‌شده قابل اجراست؛ حتی اگر دستور کوتاه <span class="en">g++</span> در CMD شناخته نشود.</p>
+<h3 id="c4-6">۴-۶ تنظیم دائمی PATH در ویندوز</h3>
+<p>برای اینکه در پنجره‌های جدید CMD نیز بتوانید از <span class="en">g++</span> استفاده کنید، مسیر پوشه کامپایلر را به متغیر محیطی <span class="en">Path</span> اضافه کنید:</p>
+<ol>
+<li>کلیدهای <span class="en">Win + R</span> را فشار دهید.</li>
+<li>عبارت <span class="en">sysdm.cpl</span> را وارد کنید و Enter بزنید.</li>
+<li>در پنجره بازشده به زبانه <span class="en">Advanced</span> بروید و روی <span class="en">Environment Variables</span> کلیک کنید.</li>
+<li>در قسمت <span class="en">User variables</span> متغیر <span class="en">Path</span> را انتخاب و <span class="en">Edit</span> را بزنید.</li>
+<li>روی <span class="en">New</span> کلیک کنید و مسیر زیر را اضافه کنید:</li>
+</ol>
+<div class="code" data-lang="Terminal"><button onclick="cp(this)">کپی</button>C:\msys64\ucrt64\bin</div>
+<ol start="6">
+<li>تمام پنجره‌ها را با <span class="en">OK</span> ببندید.</li>
+<li>پنجره‌های قبلی CMD را ببندید و یک پنجره جدید باز کنید.</li>
+<li>برای بررسی نهایی اجرا کنید:</li>
+</ol>
+<div class="code" data-lang="Terminal"><button onclick="cp(this)">کپی</button>g++ --version</div>
+<div class="note">اگر MSYS2 را در مسیر دیگری نصب کرده‌اید، همان مسیر واقعی پوشه <span class="en">bin</span> را به Path اضافه کنید. افزودن مسیر پوشه <span class="en">bin</span> لازم است، نه خود فایل g++.exe.</div>
+<h3 id="c4-7">۴-۷ ساخت پوشه پروژه آموزشی</h3>
+<p>برای مرتب ماندن فایل‌ها، یک پوشه مخصوص تمرین بسازید. در CMD این دو دستور را به‌ترتیب اجرا کنید:</p>
+<div class="code" data-lang="Terminal"><button onclick="cp(this)">کپی</button>mkdir C:\CppDemo
+cd C:\CppDemo</div>
+<p>اکنون مسیر جاری باید شبیه نمونه زیر باشد:</p>
+<div class="out">C:\CppDemo&gt;</div>
+<p>برای مشاهده فایل‌های موجود در پوشه از دستور <span class="en">dir</span> و برای رفتن به پوشه دیگر از دستور <span class="en">cd</span> استفاده می‌شود.</p>
+<h3 id="c4-8">۴-۸ ساخت فایل منبع C++ با Notepad</h3>
+<p>برای ساخت فایل منبع، دستور زیر را در CMD اجرا کنید:</p>
+<div class="code" data-lang="Terminal"><button onclick="cp(this)">کپی</button>notepad hello.cpp</div>
+<p>اگر Notepad پرسید فایل وجود ندارد و آیا می‌خواهید آن را بسازید، گزینه <span class="en">Yes</span> را انتخاب کنید. کد زیر را در فایل قرار دهید:</p>
+<div class="code" data-lang="C++"><button onclick="cp(this)">کپی</button>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "Hello World!" &lt;&lt; endl;
+    cout &lt;&lt; "Welcome to C++ Programming!" &lt;&lt; endl;
+    cout &lt;&lt; "GCC Compiler is working correctly." &lt;&lt; endl;
+
+    return 0;
+}</div>
+<p>فایل را با نام دقیق <span class="en">hello.cpp</span> ذخیره کنید. پسوند نباید به اشتباه <span class="en">.txt</span> باشد. در File Explorer از منوی <span class="en">View</span> گزینه <span class="en">File name extensions</span> را فعال کنید تا پسوند واقعی فایل‌ها دیده شود.</p>
+<div class="tw"><table><tr><th>عبارت</th><th>توضیح</th></tr>
+<tr><td><span class="en">#include &lt;iostream&gt;</span></td><td>فراخوانی کتابخانه ورودی و خروجی</td></tr>
+<tr><td><span class="en">using namespace std;</span></td><td>امکان استفاده ساده‌تر از نام‌های فضای استاندارد</td></tr>
+<tr><td><span class="en">int main()</span></td><td>تابع اصلی و نقطه شروع برنامه</td></tr>
+<tr><td><span class="en">cout</span></td><td>ارسال متن یا مقدار به خروجی</td></tr>
+<tr><td><span class="en">endl</span></td><td>رفتن به خط بعد</td></tr>
+<tr><td><span class="en">return 0;</span></td><td>پایان موفق برنامه</td></tr></table></div>
+<h3 id="c4-9">۴-۹ کامپایل کردن برنامه</h3>
+<p>مطمئن شوید CMD هنوز در پوشه <span class="en">C:\CppDemo</span> قرار دارد. سپس دستور زیر را اجرا کنید:</p>
+<div class="code" data-lang="Terminal"><button onclick="cp(this)">کپی</button>g++ hello.cpp -o hello.exe</div>
+<p>اجزای دستور:</p>
+<div class="tw"><table><tr><th>بخش دستور</th><th>کاربرد</th></tr>
+<tr><td><span class="en">g++</span></td><td>کامپایلر زبان C++</td></tr>
+<tr><td><span class="en">hello.cpp</span></td><td>فایل کد منبع که باید ترجمه شود</td></tr>
+<tr><td><span class="en">-o hello.exe</span></td><td>تعیین نام فایل اجرایی خروجی</td></tr></table></div>
+<p>در صورت موفقیت، معمولاً کامپایلر پیام خاصی نمایش نمی‌دهد و فایل اجرایی ساخته می‌شود. برای اطمینان از ایجاد فایل، دستور زیر را بزنید:</p>
+<div class="code" data-lang="Terminal"><button onclick="cp(this)">کپی</button>dir</div>
+<h3 id="c4-10">۴-۱۰ اجرای برنامه در CMD</h3>
+<p>در همان پنجره CMD و در همان پوشه، دستور زیر را اجرا کنید:</p>
+<div class="code" data-lang="Terminal"><button onclick="cp(this)">کپی</button>hello.exe</div>
+<p>خروجی مورد انتظار:</p>
+<div class="out">Hello World!
+Welcome to C++ Programming!
+GCC Compiler is working correctly.</div>
+<p>به این ترتیب، نخستین برنامه C++ با موفقیت کامپایل و اجرا شده است. هر بار که کد را تغییر می‌دهید، ابتدا فایل را ذخیره و سپس دوباره کامپایل کنید؛ در غیر این صورت ممکن است فایل اجرایی قدیمی را اجرا کنید.</p>
+<h3 id="c4-11">۴-۱۱ کار با VS Code</h3>
+<ol>
+<li>در VS Code از مسیر <span class="en">File → Open Folder</span> پوشه <span class="en">C:\CppDemo</span> را باز کنید.</li>
+<li>فایل <span class="en">hello.cpp</span> را در فهرست فایل‌ها باز کنید یا فایل جدیدی بسازید.</li>
+<li>در صورت تمایل افزونه <span class="en">C/C++</span> ساخته مایکروسافت را از بخش Extensions نصب کنید تا رنگ‌بندی و پیشنهاد کد فعال شود.</li>
+<li>با کلیدهای <span class="en">Ctrl + `</span> ترمینال داخلی را باز کنید و دستورهای کامپایل و اجرا را در آن وارد کنید.</li>
+<li>پس از هر تغییر، فایل را با <span class="en">Ctrl + S</span> ذخیره و دوباره کامپایل کنید.</li>
+</ol>
+<h3 id="c4-12">۴-۱۲ خطاهای رایج و روش رفع آن‌ها</h3>
+<div class="tw"><table><tr><th>پیام یا وضعیت</th><th>علت احتمالی</th><th>راه‌حل</th></tr>
+<tr><td><span class="en">g++ is not recognized</span></td><td>مسیر bin در PATH ثبت نشده یا CMD قدیمی باز است.</td><td>تنظیم موقت یا دائمی PATH را انجام دهید و پنجره جدید CMD باز کنید.</td></tr>
+<tr><td><span class="en">hello.cpp: No such file</span></td><td>در پوشه درست نیستید یا نام فایل اشتباه است.</td><td>با <span class="en">cd C:\CppDemo</span> به پوشه پروژه بروید و با <span class="en">dir</span> فایل‌ها را بررسی کنید.</td></tr>
+<tr><td><span class="en">'iostream': No such file</span></td><td>ممکن است از کامپایلر C به‌جای کامپایلر C++ استفاده شده باشد.</td><td>برای این فایل از دستور <span class="en">g++</span> استفاده کنید، نه <span class="en">gcc</span>.</td></tr>
+<tr><td><span class="en">undefined reference</span> یا خطای کامپایل</td><td>کد یا دستور کامپایل ایراد دارد.</td><td>آکولادها، پرانتزها، نقطه‌ویرگول‌ها و پیام خطای کامپایلر را بررسی کنید.</td></tr>
+<tr><td><span class="en">Permission denied</span></td><td>فایل اجرایی ممکن است هنوز در حال اجرا باشد.</td><td>برنامه را ببندید و دوباره کامپایل کنید.</td></tr>
+<tr><td>فایل <span class="en">hello.exe</span> پیدا نمی‌شود.</td><td>کامپایل با موفقیت انجام نشده است.</td><td>پیام‌های کامپایل را بررسی و سپس با <span class="en">dir</span> وجود فایل را کنترل کنید.</td></tr>
+<tr><td>تغییر کد در خروجی دیده نمی‌شود.</td><td>فایل اجرایی قبلی اجرا شده است.</td><td>پس از ذخیره تغییرات، دستور کامپایل را دوباره اجرا کنید.</td></tr>
+<tr><td>نام فایل <span class="en">hello.cpp.txt</span> است.</td><td>پسوند فایل در ویندوز پنهان بوده است.</td><td>نمایش پسوندها را فعال و نام فایل را اصلاح کنید.</td></tr></table></div>
+<h3 id="c4-13">۴-۱۳ خلاصه دستورهای کامل جلسه</h3>
+<p>پس از تنظیم PATH، توالی زیر برای ساخت و اجرای پروژه نمونه قابل استفاده است:</p>
+<div class="code" data-lang="Terminal"><button onclick="cp(this)">کپی همه</button>mkdir C:\CppDemo
+cd C:\CppDemo
+notepad hello.cpp
+g++ hello.cpp -o hello.exe
+hello.exe</div>
+<div class="note">دستور <span class="en">notepad hello.cpp</span> پنجره ویرایشگر را باز می‌کند. ابتدا کد را در Notepad وارد و ذخیره کنید؛ سپس به CMD برگردید و دستورهای کامپایل و اجرا را ادامه دهید. اگر پوشه از قبل ساخته شده است، دستور <span class="en">mkdir</span> را دوباره اجرا نکنید.</div>
+<h3 id="c4-14">۴-۱۴ تمرین کلاسی و پرسش‌های مرور</h3>
+<div class="ex"><div class="exi">۱. یکی از پیام‌های برنامه را به نام یا متن دلخواه خود تغییر دهید.</div><div class="exi">۲. یک خط جدید با دستور <span class="en">cout</span> اضافه کنید و خروجی را ببینید.</div><div class="exi">۳. نام فایل اجرایی را به <span class="en">lesson1.exe</span> تغییر دهید و برنامه را اجرا کنید.</div><div class="exi">۴. برنامه‌ای بنویسید که یک عدد را چاپ کند.</div></div>
+<p><b>پرسش‌ها:</b></p>
+<ol>
+<li>تفاوت فایل منبع <span class="en">hello.cpp</span> با فایل اجرایی <span class="en">hello.exe</span> چیست؟</li>
+<li>کامپایلر چه کاری انجام می‌دهد؟</li>
+<li>چرا پس از تغییر کد باید برنامه را دوباره کامپایل کنیم؟</li>
+<li>تفاوت تنظیم موقت PATH با تنظیم دائمی آن چیست؟</li>
+<li>اگر پیام <span class="en">g++ is not recognized</span> را دیدید، چه بررسی‌هایی انجام می‌دهید؟</li>
+</ol>
+<div class="sum"><b>خلاصه فصل ۴</b><ul>
+<li>ویرایشگر برای نوشتن کد و کامپایلر برای تبدیل کد C++ به فایل اجرایی استفاده می‌شود.</li>
+<li>در این آموزش، کامپایلر <span class="en">g++</span> از بسته <span class="en">MSYS2 UCRT64</span> به‌کار می‌رود.</li>
+<li>برای شناسایی g++ در CMD باید مسیر پوشه bin در PATH ثبت شده باشد یا از مسیر کامل کامپایلر استفاده کنید.</li>
+<li>کامپایل: <span class="en">g++ hello.cpp -o hello.exe</span>؛ اجرا: <span class="en">hello.exe</span>.</li>
+<li>پس از هر تغییر در کد، آن را ذخیره و دوباره کامپایل کنید.</li>
+<li>خطاهای مسیر، پسوند پنهان فایل و انتخاب اشتباه کامپایلر از مشکلات رایج شروع کار هستند.</li>
+</ul></div>
+<h2 id="c5">فصل ۵: الفبای <span class="en">C++</span></h2>
+<div class="goal"><b>هدف یادگیری</b><p> نوشتن برنامه‌هایی با ورودی/خروجی، متغیر، عملگر، شرط، حلقه، آرایه، تابع و فایل.</p></div>
+<h3>۵-۱ اولین برنامه</h3>
+<div class="code" data-lang="C++"><button onclick="cp(this)">کپی</button>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "Hello, Safety!" &lt;&lt; endl;
+    return 0;
+}</div>
+<p><b>توضیح خط‌به‌خط:</b> <span class="en">#include</span> کتابخانه ورودی/خروجی را وارد می‌کند؛ <span class="en">main</span> نقطه شروع برنامه است؛ <span class="en">cout</span> متن را چاپ می‌کند؛ <span class="en">endl</span> به خط بعد می‌رود؛ <span class="en">return 0</span> یعنی برنامه بدون خطا تمام شد. هر دستور با <span class="en">;</span> پایان می‌یابد.</p>
+<div class="out">Hello, Safety!</div>
+<div class="tw"><table><tr><th>خطای رایج</th><th>نتیجه</th></tr>
+<tr><td>فراموشی <span class="en">;</span></td><td>خطای نگارشی هنگام کامپایل</td></tr>
+<tr><td><span class="en">Cout</span> به‌جای <span class="en">cout</span></td><td>خطای «شناخته نشد» (زبان به حروف بزرگ و کوچک حساس است)</td></tr>
+<tr><td><span class="en">«...»</span> فارسی به‌جای <span class="en">"..."</span> انگلیسی</td><td>خطای نگارشی</td></tr></table></div>
+<h3>۵-۲ متغیر و ورودی</h3>
+<p><b>متغیر</b> جعبه‌ای نام‌دار در حافظه است. انواع پرکاربرد و اندازه و محدوده آن‌ها:</p>
+<div class="tw"><table><tr><th>نوع</th><th>اندازه معمول</th><th>محدوده/کاربرد</th><th>مثال</th></tr>
+<tr><td><span class="en">int</span></td><td>۴ بایت</td><td>عدد صحیح حدود ±۲ میلیارد</td><td><span class="en">int n = 5;</span></td></tr>
+<tr><td><span class="en">long long</span></td><td>۸ بایت</td><td>عدد صحیح بزرگ‌تر</td><td><span class="en">long long big = 10000000000LL;</span></td></tr>
+<tr><td><span class="en">double</span></td><td>۸ بایت</td><td>عدد اعشاری با دقت بالا</td><td><span class="en">double x = 7.5;</span></td></tr>
+<tr><td><span class="en">float</span></td><td>۴ بایت</td><td>عدد اعشاری با دقت کمتر</td><td><span class="en">float y = 1.5f;</span></td></tr>
+<tr><td><span class="en">char</span></td><td>۱ بایت</td><td>یک نویسه</td><td><span class="en">char g = 'A';</span></td></tr>
+<tr><td><span class="en">bool</span></td><td>۱ بایت</td><td>درست/نادرست</td><td><span class="en">bool ok = true;</span></td></tr>
+<tr><td><span class="en">string</span></td><td>متغیر</td><td>متن</td><td><span class="en">string s = "Ali";</span></td></tr></table></div>
+<div class="code" data-lang="C++"><button onclick="cp(this)">کپی</button>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string name;
+    double hours;
+    cout &lt;&lt; "Worker name: ";
+    cin &gt;&gt; name;
+    cout &lt;&lt; "Hours worked: ";
+    cin &gt;&gt; hours;
+    cout &lt;&lt; name &lt;&lt; " worked " &lt;&lt; hours &lt;&lt; " hours." &lt;&lt; endl;
+    return 0;
+}</div>
+<div class="out">Worker name: Ali
+Hours worked: 7.5
+Ali worked 7.5 hours.</div>
+<p><b>قواعد نام‌گذاری متغیر:</b> نام متغیر با حرف یا <span class="en">_</span> شروع می‌شود، فاصله ندارد و با نام‌های رزروشده (مثل <span class="en">int</span>) یکی نیست. نام‌های معنادار (<span class="en">hours</span> نه <span class="en">h</span>) انتخاب کنید. <span class="en">hours</span> و <span class="en">Hours</span> دو متغیر متفاوت‌اند. همیشه مقدار اولیه بدهید: <span class="en">double sum = 0;</span> وگرنه متغیر مقداری تصادفی و نامعلوم دارد و نتیجه نادرست می‌شود.</p>
+<h3>۵-۳ عملگرها و محاسبه: تبدیل <span class="en">ppm</span> به <span class="en">mg/m³</span></h3>
+<div class="tw"><table><tr><th>دسته</th><th>عملگرها</th><th>نکته</th></tr>
+<tr><td>حسابی</td><td><span class="en">+ - * / %</span></td><td><span class="en">%</span> باقی‌مانده تقسیم صحیح است</td></tr>
+<tr><td>مقایسه</td><td><span class="en">&lt; &gt; &lt;= &gt;= == !=</span></td><td>نتیجه <span class="en">true</span> یا <span class="en">false</span> است</td></tr>
+<tr><td>منطقی</td><td><span class="en">&amp;&amp; || !</span></td><td>و، یا، نقیض</td></tr>
+<tr><td>انتساب</td><td><span class="en">= += -= *= /=</span></td><td>مقداردهی و کوتاه‌نویسی</td></tr></table></div>
+<p><b>اولویت عملگرها</b> (هرچه اولویت بالاتر باشد، عملگر زودتر اجرا می‌شود):</p>
+<div class="tw"><table><tr><th>اولویت</th><th>عملگرها</th></tr>
+<tr><td>۱ (بالاترین)</td><td><span class="en">()</span></td></tr>
+<tr><td>۲</td><td><span class="en">! ++ --</span></td></tr>
+<tr><td>۳</td><td><span class="en">* / %</span></td></tr>
+<tr><td>۴</td><td><span class="en">+ -</span></td></tr>
+<tr><td>۵</td><td><span class="en">&lt; &lt;= &gt; &gt;=</span></td></tr>
+<tr><td>۶</td><td><span class="en">== !=</span></td></tr>
+<tr><td>۷</td><td><span class="en">&amp;&amp;</span></td></tr>
+<tr><td>۸</td><td><span class="en">||</span></td></tr>
+<tr><td>۹ (پایین‌ترین)</td><td><span class="en">=</span></td></tr></table></div>
+<p><b>تقسیم صحیح:</b> وقتی هر دو عملوند صحیح باشند، نتیجه هم صحیح است: <span class="en">7 / 2</span> برابر ۳ است ولی <span class="en">7 / 2.0</span> برابر ۳٫۵ و <span class="en">7 % 2</span> برابر ۱ است.</p><div class="formula">mg/m³ = ppm × MW ÷ 24.45</div><p>در این رابطه <span class="en">MW</span> جرم مولکولی ماده (گرم بر مول) است. رابطه برای دمای ۲۵ درجه سانتی‌گراد و فشار یک اتمسفر معتبر است.</p>
+<div class="code" data-lang="C++"><button onclick="cp(this)">کپی</button>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    double ppm, mw;
+    cout &lt;&lt; "ppm: ";
+    cin &gt;&gt; ppm;
+    cout &lt;&lt; "Molecular weight: ";
+    cin &gt;&gt; mw;
+    double mgm3 = ppm * mw / 24.45;
+    cout &lt;&lt; "Concentration = " &lt;&lt; mgm3 &lt;&lt; " mg/m3" &lt;&lt; endl;
+    return 0;
+}</div>
+<div class="out">ppm: 50
+Molecular weight: 92.14
+Concentration = 188.425 mg/m3</div>
+<div class="note">داده‌ها آموزشی‌اند و جایگزین استانداردها و قضاوت حرفه‌ای نیستند.</div>
+<p><b>قالب‌بندی خروجی:</b> <span class="en">cout</span> به‌طور پیش‌فرض حدود ۶ رقم معنادار چاپ می‌کند (به همین دلیل ۱۸۸٫۴۲۵ دیده شد). برای تعداد ارقام اعشار ثابت از <span class="en">fixed</span> و <span class="en">setprecision</span> (کتابخانه <span class="en">&lt;iomanip&gt;</span>) استفاده کنید:</p>
+<div class="code" data-lang="C++"><button onclick="cp(this)">کپی</button>#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+
+int main() {
+    double mgm3 = 50 * 92.14 / 24.45;
+    cout &lt;&lt; fixed &lt;&lt; setprecision(2);
+    cout &lt;&lt; mgm3 &lt;&lt; " mg/m3" &lt;&lt; endl;
+    return 0;
+}</div><div class="out">188.43 mg/m3</div>
+<h3>۵-۴ دستور شرطی</h3>
+<div class="code" data-lang="C++"><button onclick="cp(this)">کپی</button>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    double noise;
+    cout &lt;&lt; "Noise level (dBA): ";
+    cin &gt;&gt; noise;
+    if (noise &lt; 0) {
+        cout &lt;&lt; "Invalid value" &lt;&lt; endl;
+    } else if (noise &gt; 85) {
+        cout &lt;&lt; "Above the teaching threshold: needs review" &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; "Within the teaching threshold" &lt;&lt; endl;
+    }
+    return 0;
+}</div>
+<p>عدد ۸۵ یک آستانه فرضی آموزشی است. خطای رایج: نوشتن <span class="en">=</span> (انتساب) به‌جای <span class="en">==</span> (مقایسه). برای شرط ترکیبی از <span class="en">&amp;&amp;</span> استفاده کنید؛ مثلاً <span class="en">if (noise &gt;= 80 &amp;&amp; noise &lt;= 85)</span> یعنی «هر دو شرط برقرار باشد».</p>
+<div class="tw"><table><tr><th>شرط</th><th>معنی</th></tr>
+<tr><td><span class="en">a &amp;&amp; b</span></td><td>هر دو درست</td></tr>
+<tr><td><span class="en">a || b</span></td><td>حداقل یکی درست</td></tr>
+<tr><td><span class="en">!a</span></td><td>نقیض (برعکس)</td></tr></table></div>
+<h3>۵-۵ حلقه و بردار: میانگین اندازه‌گیری‌ها</h3>
+<div class="code" data-lang="C++"><button onclick="cp(this)">کپی</button>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cout &lt;&lt; "How many measurements? ";
+    cin &gt;&gt; n;
+    vector&lt;double&gt; v;
+    for (int i = 1; i &lt;= n; i++) {
+        double x;
+        cout &lt;&lt; "Value " &lt;&lt; i &lt;&lt; ": ";
+        cin &gt;&gt; x;
+        v.push_back(x);
+    }
+    double sum = 0;
+    for (double x : v) sum += x;
+    if (n &gt; 0) cout &lt;&lt; "Mean = " &lt;&lt; sum / n &lt;&lt; endl;
+    return 0;
+}</div>
+<div class="out">How many measurements? 3
+Value 1: 82
+Value 2: 88.5
+Value 3: 85
+Mean = 85.1667</div>
+<p><b>توضیح:</b> حلقه <span class="en">for (int i = 1; i &lt;= n; i++)</span> سه بخش دارد: مقدار اولیه (<span class="en">i = 1</span>)، شرط ادامه (<span class="en">i &lt;= n</span>) و گام (<span class="en">i++</span> یعنی یکی اضافه کن). <span class="en">vector</span> آرایه‌ای است که اندازه‌اش را خودش تنظیم می‌کند و <span class="en">push_back</span> یک مقدار به انتهای آن اضافه می‌کند. حلقه دوم (<span class="en">for (double x : v)</span>) یعنی «برای هر مقدار <span class="en">x</span> در <span class="en">v</span>».</p>
+<p>انواع حلقه در <span class="en">C++</span>:</p>
+<div class="tw"><table><tr><th>حلقه</th><th>کاربرد</th><th>مثال</th></tr>
+<tr><td><span class="en">for</span></td><td>تعداد تکرار از قبل معلوم است</td><td><span class="en">for (int i=0; i&lt;n; i++)</span></td></tr>
+<tr><td><span class="en">while</span></td><td>شرط قبل از اجرا بررسی می‌شود</td><td><span class="en">while (x != -1)</span></td></tr>
+<tr><td><span class="en">do-while</span></td><td>حداقل یک بار اجرا می‌شود</td><td><span class="en">do { ... } while (c);</span></td></tr></table></div>
+<h3>۵-۶ تابع</h3>
+<div class="code" data-lang="C++"><button onclick="cp(this)">کپی</button>#include &lt;iostream&gt;
+using namespace std;
+
+double celsiusToF(double c) {
+    return c * 9.0 / 5.0 + 32.0;
+}
+
+int main() {
+    cout &lt;&lt; celsiusToF(30) &lt;&lt; " F" &lt;&lt; endl;
+    return 0;
+}</div>
+<div class="out">86 F</div>
+<p><b>اجزای یک تابع:</b> نوع خروجی (<span class="en">double</span>)، نام (<span class="en">celsiusToF</span>)، پارامترها (<span class="en">double c</span>) و بدنه که با <span class="en">return</span> مقدار برمی‌گرداند. تابع سه مزیت دارد: کد تکراری را فقط یک بار می‌نویسید، خوانایی برنامه بیشتر می‌شود و خطایابی آسان‌تر است.</p>
+<h3>۵-۷ حلقه <span class="en">while</span>: خواندن تا رسیدن به نشانه پایان</h3>
+<p>وقتی تعداد داده‌ها را از قبل نمی‌دانیم، از <span class="en">while</span> استفاده می‌کنیم: «تا وقتی شرط برقرار است، تکرار کن». اینجا عدد <span class="en">-1</span> نشانه پایان ورود داده است.</p>
+<div class="code" data-lang="C++"><button onclick="cp(this)">کپی</button>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    double x, sum = 0;
+    int n = 0;
+    cout &lt;&lt; "Enter noise values (-1 to stop):" &lt;&lt; endl;
+    cin &gt;&gt; x;
+    while (x != -1) {
+        sum += x;
+        n++;
+        cin &gt;&gt; x;
+    }
+    if (n &gt; 0) cout &lt;&lt; "Mean = " &lt;&lt; sum / n &lt;&lt; endl;
+    else cout &lt;&lt; "No data" &lt;&lt; endl;
+    return 0;
+}</div>
+<div class="out">Enter noise values (-1 to stop):
+80
+90
+-1
+Mean = 85</div>
+<p><b>خطای رایج:</b> اگر داخل حلقه مقدار جدید نخوانید، شرط هرگز تغییر نمی‌کند و برنامه بی‌پایان می‌ماند (حلقه بی‌نهایت). با <span class="en">Ctrl+C</span> متوقفش کنید.</p>
+<h3>۵-۸ رشته (<span class="en">string</span>)</h3>
+<p><b>رشته</b> یعنی متن. دستور <span class="en">cin &gt;&gt;</span> فقط تا اولین فاصله می‌خواند؛ برای خواندن یک خط کامل از <span class="en">getline</span> استفاده می‌شود.</p>
+<div class="code" data-lang="C++"><button onclick="cp(this)">کپی</button>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string job;
+    cout &lt;&lt; "Job title: ";
+    getline(cin, job);
+    cout &lt;&lt; "Length: " &lt;&lt; job.length() &lt;&lt; endl;
+    return 0;
+}</div>
+<div class="out">Job title: Safety Officer
+Length: 14</div>
+<p><b>نکته:</b> اگر پیش از <span class="en">getline</span> از <span class="en">cin &gt;&gt;</span> استفاده کرده باشید، یک کاراکتر خط جدید در ورودی می‌ماند و <span class="en">getline</span> رشته خالی می‌خواند؛ پیش از آن <span class="en">cin.ignore();</span> را بنویسید.</p>
+<p><b>تابع‌های پرکاربرد رشته:</b></p>
+<div class="tw"><table><tr><th>تابع</th><th>کار</th><th>مثال</th></tr>
+<tr><td><span class="en">length()</span></td><td>طول رشته</td><td><span class="en">s.length()</span></td></tr>
+<tr><td><span class="en">substr(pos, len)</span></td><td>زیررشته از موقعیت <span class="en">pos</span> به طول <span class="en">len</span></td><td><span class="en">s.substr(0, 3)</span></td></tr>
+<tr><td><span class="en">find("x")</span></td><td>جستجو؛ اگر نبود <span class="en">npos</span></td><td><span class="en">s.find("ab")</span></td></tr>
+<tr><td><span class="en">empty()</span></td><td>خالی بودن رشته</td><td><span class="en">s.empty()</span></td></tr>
+<tr><td><span class="en">s[i]</span></td><td>دسترسی به نویسه <span class="en">i</span></td><td><span class="en">s[0]</span></td></tr></table></div>
+<h3>۵-۹ آرایه</h3>
+<p><b>آرایه</b> چند مقدار هم‌نوع را زیر یک نام نگه می‌دارد. شماره خانه‌ها (اندیس) از <b>صفر</b> شروع می‌شود. مثال: بیشینه شدت روشنایی چهار ایستگاه.</p>
+<div class="code" data-lang="C++"><button onclick="cp(this)">کپی</button>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    double lux[4] = {320, 450, 280, 510};
+    double mx = lux[0];
+    for (int i = 1; i &lt; 4; i++) {
+        if (lux[i] &gt; mx) mx = lux[i];
+    }
+    cout &lt;&lt; "Max = " &lt;&lt; mx &lt;&lt; endl;
+    return 0;
+}</div>
+<div class="out">Max = 510</div>
+<p><b>تفاوت آرایه و بردار (<span class="en">vector</span>):</b></p>
+<div class="tw"><table><tr><th>ویژگی</th><th>آرایه</th><th>بردار <span class="en">vector</span></th></tr>
+<tr><td>اندازه</td><td>ثابت هنگام تعریف</td><td>پویا (خودش رشد می‌کند)</td></tr>
+<tr><td>افزودن عضو</td><td>ممکن نیست</td><td>با <span class="en">push_back</span></td></tr>
+<tr><td>دسترسی به خانه</td><td><span class="en">lux[i]</span></td><td><span class="en">v[i]</span></td></tr>
+<tr><td>کتابخانه لازم</td><td>ندارد</td><td><span class="en">&lt;vector&gt;</span></td></tr></table></div>
+<h3>۵-۱۰ کار با فایل</h3>
+<p>برنامه می‌تواند داده را در فایل <span class="en">.txt</span> ذخیره و دوباره بخواند. <span class="en">ofstream</span> برای نوشتن و <span class="en">ifstream</span> برای خواندن است. فایل <span class="en">data.txt</span> در همان پوشه برنامه ساخته می‌شود.</p>
+<div class="code" data-lang="C++"><button onclick="cp(this)">کپی</button>#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+using namespace std;
+
+int main() {
+    ofstream out("data.txt");
+    out &lt;&lt; 82.5 &lt;&lt; endl &lt;&lt; 91 &lt;&lt; endl &lt;&lt; 77.2 &lt;&lt; endl;
+    out.close();
+
+    ifstream in("data.txt");
+    double x, sum = 0;
+    int n = 0;
+    while (in &gt;&gt; x) {
+        sum += x;
+        n++;
+    }
+    cout &lt;&lt; "n = " &lt;&lt; n &lt;&lt; ", mean = " &lt;&lt; sum / n &lt;&lt; endl;
+    return 0;
+}</div>
+<div class="out">n = 3, mean = 83.5667</div>
+<p><b>نکته:</b> اگر فایل وجود نداشته باشد، خواندن شکست می‌خورد. برای بررسی بنویسید: <span class="en">if (!in) { cout &lt;&lt; "File not found"; return 1; }</span> بلافاصله پس از ساخت <span class="en">ifstream</span>.</p>
+<p><b>حالت‌های باز کردن فایل:</b></p>
+<div class="tw"><table><tr><th>حالت</th><th>معنی</th></tr>
+<tr><td><span class="en">ios::in</span></td><td>خواندن</td></tr>
+<tr><td><span class="en">ios::out</span></td><td>نوشتن (فایل قبلی بازنویسی می‌شود)</td></tr>
+<tr><td><span class="en">ios::app</span></td><td>افزودن به انتهای فایل</td></tr></table></div>
+<h3>۵-۱۱ خطایابی و آزمون</h3>
+<div class="tw"><table><tr><th>نوع خطا</th><th>چه زمانی دیده می‌شود</th><th>مثال</th></tr>
+<tr><td>نگارشی (<span class="en">syntax</span>)</td><td>هنگام کامپایل؛ پیام خطا با شماره خط</td><td>فراموشی <span class="en">;</span></td></tr>
+<tr><td>زمان اجرا</td><td>برنامه حین اجرا متوقف می‌شود</td><td>تقسیم بر صفر</td></tr>
+<tr><td>منطقی</td><td>برنامه اجرا می‌شود ولی جواب غلط است</td><td>تقسیم بر ۸ به‌جای تعداد واقعی</td></tr></table></div>
+<p><b>روش آزمون:</b> برنامه را با داده‌ای اجرا کنید که جواب آن را با دست حساب کرده‌اید (مثلاً میانگین ۸۰ و ۹۰ باید ۸۵ شود)، سپس با داده‌های غیرعادی (صفر، عدد منفی) هم امتحان کنید. پیام خطای کامپایلر را از خط اول بخوانید؛ اغلب یک خطا باعث چند پیام می‌شود.</p>
+<h3>۵-۱۲ تمرین‌های فصل</h3>
+<div class="ex"><div class="exi"><b>(۰)</b> هر یک از کدهای این فصل را کپی، اجرا و یک مقدار آن را عوض کنید و تغییر خروجی را توضیح دهید.</div><div class="exi"><b>(۱)</b> برنامه‌ای بنویسید که نام و سن را بگیرد و چاپ کند.</div><div class="exi"><b>(۲)</b> برنامه‌ای بنویسید که دما را از سلسیوس به کلوین تبدیل کند.</div><div class="exi"><b>(۳)</b> برنامه‌ای بنویسید که با حلقه، جدول ضرب یک عدد دلخواه را چاپ کند.</div><div class="exi"><b>(۴)</b> تابعی بنویسید که بزرگ‌ترین دو عدد را برگرداند.</div><div class="exi"><b>(۵)</b> با حلقه <span class="en">while</span> برنامه‌ای بنویسید که ساعت‌های کار را بگیرد و مجموع آن‌ها را چاپ کند.</div><div class="exi"><b>(۶)</b> برنامه‌ای بنویسید که ۵ مقدار شدت روشنایی را در یک آرایه بگیرد و کمینه را چاپ کند.</div><div class="exi"><b>(۷)</b> چند عدد را در یک فایل بنویسید، سپس آن‌ها را بخوانید و میانگین را چاپ کنید.</div></div>
+<div class="sum"><b>خلاصه فصل ۵</b><ul><li>هر برنامه از <span class="en">main</span> شروع می‌شود و دستورها با <span class="en">;</span> تمام می‌شوند.</li><li><span class="en">cin</span> می‌خواند و <span class="en">cout</span> چاپ می‌کند.</li><li><span class="en">if</span> برای انتخاب، <span class="en">for</span> و <span class="en">while</span> برای تکرار، تابع برای کار تکراری.</li><li>آرایه و بردار چند مقدار را نگه می‌دارند؛ اندیس از صفر شروع می‌شود.</li><li>همیشه با جواب دستی آزمون کنید.</li></ul></div>
+<h2 id="c6">فصل ۶: کاربردها در بهداشت حرفه‌ای</h2>
+<div class="goal"><b>هدف یادگیری</b><p> به‌کارگیری ابزارهای فصل ۵ برای محاسبه‌های رایج: مواجهه هشت‌ساعته، ترکیب تراز صدا و دز صدا.</p></div>
+<h3>۶-۱ میانگین وزنی مواجهه هشت‌ساعته (<span class="en">TWA</span>)</h3>
+<p>اگر کارگر در چند بازه با غلظت‌های مختلف مواجه باشد: </p><div class="formula">TWA = Σ(Ci × Ti) ÷ 8</div><p>که <span class="en">Ci</span> غلظت در بازه <span class="en">i</span> و <span class="en">Ti</span> مدت همان بازه (ساعت) است. برنامه زیر ورودی نامعتبر را نیز رد می‌کند.</p>
+<div class="code" data-lang="C++"><button onclick="cp(this)">کپی</button>#include &lt;iostream&gt;
+using namespace std;
+
+double twa(const double c[], const double t[], int n) {
+    double s = 0;
+    for (int i = 0; i &lt; n; i++) s += c[i] * t[i];
+    return s / 8.0;
+}
+
+int main() {
+    int n;
+    cout &lt;&lt; "Number of periods: ";
+    cin &gt;&gt; n;
+    if (n &lt;= 0 || n &gt; 20) { cout &lt;&lt; "Invalid n" &lt;&lt; endl; return 1; }
+    double c[20], t[20], total = 0;
+    for (int i = 0; i &lt; n; i++) {
+        cout &lt;&lt; "Concentration and hours for period " &lt;&lt; i + 1 &lt;&lt; ": ";
+        cin &gt;&gt; c[i] &gt;&gt; t[i];
+        if (c[i] &lt; 0 || t[i] &lt; 0) { cout &lt;&lt; "Invalid data" &lt;&lt; endl; return 1; }
+        total += t[i];
+    }
+    if (total &gt; 8) { cout &lt;&lt; "Total time exceeds 8 h" &lt;&lt; endl; return 1; }
+    cout &lt;&lt; "TWA = " &lt;&lt; twa(c, t, n) &lt;&lt; endl;
+    return 0;
+}</div>
+<div class="out">Number of periods: 2
+Concentration and hours for period 1: 40 3
+Concentration and hours for period 2: 10 5
+TWA = 21.25</div>
+<p>محاسبه دستی برای مقایسه با خروجی:</p><div class="formula">(40×3 + 10×5) ÷ 8 = 170 ÷ 8 = 21.25</div>
+<h3>۶-۲ جدول متنی و ساختار ساده (<span class="en">struct</span>)</h3>
+<div class="code" data-lang="C++"><button onclick="cp(this)">کپی</button>#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+#include &lt;string&gt;
+using namespace std;
+
+struct Station { string name; double dba; };
+
+int main() {
+    Station s[3] = {{"Press", 91.2}, {"Office", 58.0}, {"Packing", 79.5}};
+    cout &lt;&lt; left &lt;&lt; setw(10) &lt;&lt; "Station" &lt;&lt; "dBA" &lt;&lt; endl;
+    for (int i = 0; i &lt; 3; i++)
+        cout &lt;&lt; left &lt;&lt; setw(10) &lt;&lt; s[i].name &lt;&lt; s[i].dba &lt;&lt; endl;
+    return 0;
+}</div>
+<div class="out">Station   dBA
+Press     91.2
+Office    58
+Packing   79.5</div>
+<p><b>ساختار (<span class="en">struct</span>)</b> چند متغیر با نوع‌های مختلف را زیر یک نام جمع می‌کند. مثلاً هر ایستگاه یک «نام» و یک «تراز صدا» دارد. با <span class="en">s[i].name</span> به فیلد نام و با <span class="en">s[i].dba</span> به فیلد تراز صدا دسترسی پیدا می‌کنیم.</p>
+<p><b>پروژه کوچک:</b> برنامه‌ای که ۵ ایستگاه (نام و تراز صدا) را بگیرد، میانگین را حساب کند، ایستگاه‌های بالاتر از آستانه فرضی را فهرست کند و آن‌ها را در فایل <span class="en">report.txt</span> ذخیره کند. پاسخ نمونه:</p>
+<div class="code" data-lang="C++"><button onclick="cp(this)">کپی</button>#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;iomanip&gt;
+#include &lt;string&gt;
+using namespace std;
+
+struct Station { string name; double dba; };
+
+int main() {
+    const int N = 5;
+    const double threshold = 85;   // آستانه فرضی آموزشی
+    Station s[N];
+    double sum = 0;
+    for (int i = 0; i &lt; N; i++) {
+        cout &lt;&lt; "Station " &lt;&lt; i + 1 &lt;&lt; " (name dBA): ";
+        cin &gt;&gt; s[i].name &gt;&gt; s[i].dba;
+        sum += s[i].dba;
+    }
+    cout &lt;&lt; fixed &lt;&lt; setprecision(1);
+    cout &lt;&lt; "Mean = " &lt;&lt; sum / N &lt;&lt; " dBA" &lt;&lt; endl;
+    ofstream rep("report.txt");
+    rep &lt;&lt; fixed &lt;&lt; setprecision(1);
+    rep &lt;&lt; "Stations above " &lt;&lt; threshold &lt;&lt; " dBA:" &lt;&lt; endl;
+    cout &lt;&lt; "Above threshold:"&lt;&lt; endl;
+    for (int i = 0; i &lt; N; i++) {
+        if (s[i].dba &gt; threshold) {
+            cout &lt;&lt; "  " &lt;&lt; s[i].name &lt;&lt; " " &lt;&lt; s[i].dba &lt;&lt; endl;
+            rep &lt;&lt; s[i].name &lt;&lt; " " &lt;&lt; s[i].dba &lt;&lt; endl;
+        }
+    }
+    rep.close();
+    cout &lt;&lt; "Report saved to report.txt" &lt;&lt; endl;
+    return 0;
+}</div><div class="out">Station 1 (name dBA): Press 91.2
+Station 2 (name dBA): Office 58
+Station 3 (name dBA): Packing 79.5
+Station 4 (name dBA): Welding 88.4
+Station 5 (name dBA): Store 66.7
+Mean = 76.8 dBA
+Above threshold:
+  Press 91.2
+  Welding 88.4
+Report saved to report.txt</div>
+<div class="note">میانگین حسابی ترازهای صدا (دسی‌بل) از نظر فیزیکی معیار درستی نیست، چون دسی‌بل مقیاس لگاریتمی است. بخش بعد را ببینید.</div>
+<h3>۶-۳ ترکیب ترازهای صدا</h3>
+<p>ترازهای صدای چند منبع را باید در مقیاس انرژی جمع کرد، نه حسابی:</p><div class="formula">L = 10 × log10( Σ 10^(Li/10) )</div>
+<p>مثلاً دو منبع ۸۵ دسی‌بلی با هم حدود ۸۸ دسی‌بل می‌شوند (۳ دسی‌بل بیشتر). تابع <span class="en">pow</span> و <span class="en">log10</span> در <span class="en">&lt;cmath&gt;</span> هستند.</p>
+<div class="code" data-lang="C++"><button onclick="cp(this)">کپی</button>#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cout &lt;&lt; "Number of sources: ";
+    cin &gt;&gt; n;
+    if (n &lt;= 0 || n &gt; 20) { cout &lt;&lt; "Invalid n" &lt;&lt; endl; return 1; }
+    double energy = 0, sum = 0;
+    for (int i = 1; i &lt;= n; i++) {
+        double L;
+        cout &lt;&lt; "Level " &lt;&lt; i &lt;&lt; " (dB): ";
+        cin &gt;&gt; L;
+        energy += pow(10.0, L / 10.0);
+        sum += L;
+    }
+    cout &lt;&lt; fixed &lt;&lt; setprecision(1);
+    cout &lt;&lt; "Arithmetic mean = " &lt;&lt; sum / n &lt;&lt; " dB" &lt;&lt; endl;
+    cout &lt;&lt; "Combined level  = " &lt;&lt; 10 * log10(energy) &lt;&lt; " dB" &lt;&lt; endl;
+    return 0;
+}</div><div class="out">Number of sources: 3
+Level 1 (dB): 90
+Level 2 (dB): 85
+Level 3 (dB): 80
+Arithmetic mean = 85.0 dB
+Combined level  = 91.5 dB</div>
+<p><b>نکته مهم:</b> میانگین حسابی ۸۵ است ولی تراز ترکیبی ۹۱٫۵. این تفاوت نشان می‌دهد چرا در محاسبات صدا نباید میانگین ساده گرفت.</p>
+<h3>۶-۴ مدت مجاز مواجهه و دز صدا</h3>
+<p>در این مثال آموزشی، سطح معیار ۸۵ دسی‌بل <span class="en">A</span> برای ۸ ساعت و ضریب تبادل ۳ دسی‌بل فرض شده است (مقدار توصیه‌شده <span class="en">NIOSH</span>). هر ۳ دسی‌بل افزایش، زمان مجاز را نصف می‌کند:</p>
+<div class="formula">T = 8 ÷ 2^((L − 85) / 3)  ،  Dose = Σ (Ci ÷ Ti) × 100%</div>
+<p>در اینجا <span class="en">Ci</span> مدت مواجهه واقعی در تراز <span class="en">L</span> و <span class="en">Ti</span> مدت مجاز همان تراز است. دز بیش از ۱۰۰٪ یعنی مواجهه از معیار فراتر رفته است.</p>
+<div class="code" data-lang="C++"><button onclick="cp(this)">کپی</button>#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+
+// زمان مجاز (ساعت) برای تراز L؛ سطح معیار 85 و ضریب تبادل 3 دسی‌بل
+double allowedHours(double L) {
+    return 8.0 / pow(2.0, (L - 85.0) / 3.0);
+}
+
+int main() {
+    int n;
+    cout &lt;&lt; "Number of periods: ";
+    cin &gt;&gt; n;
+    if (n &lt;= 0 || n &gt; 20) { cout &lt;&lt; "Invalid n" &lt;&lt; endl; return 1; }
+    double dose = 0;
+    for (int i = 1; i &lt;= n; i++) {
+        double L, h;
+        cout &lt;&lt; "Level (dBA) and hours for period " &lt;&lt; i &lt;&lt; ": ";
+        cin &gt;&gt; L &gt;&gt; h;
+        if (L &lt; 0 || h &lt; 0) { cout &lt;&lt; "Invalid data" &lt;&lt; endl; return 1; }
+        dose += h / allowedHours(L);
+    }
+    cout &lt;&lt; "Dose = " &lt;&lt; dose * 100 &lt;&lt; " %" &lt;&lt; endl;
+    if (dose &gt; 1) cout &lt;&lt; "Above the criterion: needs review" &lt;&lt; endl;
+    else cout &lt;&lt; "Within the criterion" &lt;&lt; endl;
+    return 0;
+}</div><div class="out">Number of periods: 2
+Level (dBA) and hours for period 1: 88 4
+Level (dBA) and hours for period 2: 82 4
+Dose = 125 %
+Above the criterion: needs review</div>
+<p>محاسبه دستی: <span class="en">T(88) = 8 ÷ 2 = 4</span> ساعت و <span class="en">T(82) = 8 ÷ 2^(-1) = 16</span> ساعت؛ دز = ۴÷۴ + ۴÷۱۶ = ۱٫۲۵ یعنی ۱۲۵٪.</p>
+<div class="note">مقادیر و ضرایب این بخش آموزشی‌اند؛ در کار واقعی معیار و ضریب تبادل را از استاندارد یا مقررات معتبر مورد استفاده خود بگیرید.</div>
+<h3>۶-۵ تمرین‌های فصل</h3>
+<div class="ex"><div class="exi"><b>تمرین ۱:</b> برنامه <span class="en">TWA</span> را طوری تغییر دهید که اگر مجموع ساعت‌ها کمتر از ۸ بود، <span class="en">TWA</span> را بر مجموع ساعت‌ها تقسیم کند (میانگین وزنی واقعی).</div><div class="exi"><b>تمرین ۲:</b> برنامه‌ای بنویسید که تراز ترکیبی ۴ منبع صدا را حساب کند.</div><div class="exi"><b>تمرین ۳:</b> برنامه دز صدا را به‌گونه‌ای تغییر دهید که در پایان، تراز معادل ۸ ساعته (<span class="en">Leq</span>) را هم چاپ کند.</div></div>
+<div class="sum"><b>خلاصه فصل ۶</b><ul><li>مسئله را به ورودی، پردازش و خروجی بشکنید.</li><li>پیش از محاسبه، ورودی نامعتبر را رد کنید.</li><li>تراز صدا را با فرمول لگاریتمی ترکیب کنید، نه با میانگین حسابی.</li><li>دز صدا = مجموع نسبت مدت واقعی به مدت مجاز.</li><li>داده‌ها فرضی‌اند و جایگزین استاندارد و قضاوت حرفه‌ای نیستند.</li></ul></div>
+<h2 id="c7">فصل ۷: فصل تکمیلی <span class="en">Python</span></h2>
+<div class="goal"><b>هدف یادگیری</b><p> نصب پایتون، نوشتن برنامه‌های کوتاه با شرط، حلقه، فهرست، تابع و فایل، و مقایسه آن با <span class="en">C++</span>.</p></div>
+<h3>۷-۱ نصب و اولین برنامه</h3>
+<p>از <span class="en">https://www.python.org/downloads</span> نصب کنید، گزینه «<span class="en">Add python.exe to PATH</span>» را فعال کنید و با <span class="en">python --version</span> بررسی کنید. فایل <span class="en">twa.py</span> (همان مثال ۶-۱):</p>
+<div class="code" data-lang="Python"><button onclick="cp(this)">کپی</button>c = [40, 10]
+t = [3, 5]
+twa = sum(ci * ti for ci, ti in zip(c, t)) / 8
+print("TWA =", twa)</div><div class="out">TWA = 21.25</div>
+<p>اجرا: <span class="en">python twa.py</span>. پایتون نیاز به کامپایل ندارد، نوع متغیر را خودش تشخیص می‌دهد و بلوک‌ها را با <b>تورفتگی</b> (<span class="en">indent</span>) مشخص می‌کند، نه با آکولاد.</p>
+<h3>۷-۲ ورودی، شرط و حلقه</h3>
+<div class="code" data-lang="Python"><button onclick="cp(this)">کپی</button>noise = float(input("Noise level (dBA): "))
+if noise &lt; 0:
+    print("Invalid value")
+elif noise &gt; 85:
+    print("Above the teaching threshold: needs review")
+else:
+    print("Within the teaching threshold")
+
+for i in range(1, 4):
+    print("Station", i)</div><div class="out">Noise level (dBA): 90
+Above the teaching threshold: needs review
+Station 1
+Station 2
+Station 3</div>
+<p>تابع <span class="en">input</span> همیشه متن برمی‌گرداند؛ با <span class="en">float</span> به عدد تبدیل می‌شود. <span class="en">range(1, 4)</span> اعداد ۱ تا ۳ را می‌دهد (عدد آخر شامل نمی‌شود). <span class="en">elif</span> همان <span class="en">else if</span> است.</p>
+<h3>۷-۳ فهرست (<span class="en">list</span>) و تابع</h3>
+<div class="code" data-lang="Python"><button onclick="cp(this)">کپی</button>def mean(values):
+    return sum(values) / len(values)
+
+values = [82, 88.5, 85]
+print("Mean =", round(mean(values), 2))
+print(7 / 2, 7 // 2)</div><div class="out">Mean = 85.17
+3.5 3</div>
+<p>در پایتون <span class="en">7 / 2</span> برابر ۳٫۵ است و برای تقسیم صحیح باید <span class="en">7 // 2</span> نوشت؛ برخلاف <span class="en">C++</span> که <span class="en">7 / 2</span> برابر ۳ می‌شود.</p>
+<h3>۷-۴ فایل</h3>
+<div class="code" data-lang="Python"><button onclick="cp(this)">کپی</button>with open("data.txt", "w") as f:
+    for x in [82.5, 91, 77.2]:
+        f.write(f"{x}\n")
+
+with open("data.txt") as f:
+    values = [float(line) for line in f]
+
+print(f"n = {len(values)}, mean = {sum(values) / len(values):.4f}")</div><div class="out">n = 3, mean = 83.5667</div>
+<p><b>نکته:</b> ساخت <span class="en">with open(...) as f</span> فایل را خودکار می‌بندد و نیازی به <span class="en">close()</span> نیست. مقدار <span class="en">".4f"</span> در <span class="en">f-string</span> تعداد ارقام اعشار را تعیین می‌کند.</p>
+<h3>۷-۵ مقایسه با <span class="en">C++</span></h3>
+<div class="tw"><table><tr><th>ویژگی</th><th><span class="en">C++</span></th><th><span class="en">Python</span></th></tr>
+<tr><td>اجرا</td><td>کامپایل، سپس اجرا</td><td>مفسر، اجرای مستقیم</td></tr>
+<tr><td>نوع متغیر</td><td>باید مشخص شود</td><td>خودکار</td></tr>
+<tr><td>بلوک کد</td><td>آکولاد <span class="en">{ }</span> و <span class="en">;</span></td><td>تورفتگی</td></tr>
+<tr><td>سرعت اجرا</td><td>بسیار بالا</td><td>کمتر</td></tr>
+<tr><td>حجم کد</td><td>بیشتر</td><td>کمتر</td></tr>
+<tr><td>تقسیم <span class="en">7 / 2</span></td><td>۳ (صحیح)</td><td>۳٫۵ (اعشاری)</td></tr>
+<tr><td>تابع <span class="en">main</span></td><td>الزامی</td><td>ندارد</td></tr></table></div>
+<h3>۷-۶ تمرین</h3>
+<div class="ex"><div class="exi"><b>تمرین ۱:</b> میانگین سه عدد را با پایتون بنویسید.</div><div class="exi"><b>تمرین ۲:</b> برنامه ۶-۱ (<span class="en">TWA</span>) را با اعتبارسنجی ورودی به پایتون ببرید.</div><div class="exi"><b>تمرین ۳:</b> برنامه‌ای بنویسید که اعداد را از فایل بخواند و بیشینه را چاپ کند.</div><div class="exi"><b>تمرین ۴:</b> همان برنامه ترکیب تراز صدا (۶-۳) را با پایتون بنویسید و خروجی را مقایسه کنید.</div></div>
+<div class="sum"><b>خلاصه فصل ۷</b><ul><li>پایتون مفسری است و کد کوتاه‌تری نیاز دارد.</li><li>بلوک‌ها با تورفتگی مشخص می‌شوند.</li><li><span class="en">input</span> متن می‌دهد؛ با <span class="en">float</span> یا <span class="en">int</span> تبدیل کنید.</li><li><span class="en">7 / 2</span> برابر ۳٫۵ و <span class="en">7 // 2</span> برابر ۳ است.</li></ul></div>
+<h2 id="selftest">خودآزمایی</h2>
+<ol><li>تفاوت داده و اطلاعات چیست؟</li><li>کامپایلر چه می‌کند؟</li><li>تفاوت <span class="en">=</span> و <span class="en">==</span> چیست؟</li><li>خروجی <span class="en">cout &lt;&lt; 7 / 2;</span> چیست و چرا؟</li>
+<li>تفاوت کامپایلر و مفسر چیست؟ <span class="en">C++</span> و <span class="en">Python</span> هر کدام کدام‌اند؟</li>
+<li>سه نوع خطای برنامه‌نویسی را با مثال بگویید.</li>
+<li>در برنامه ۵-۷، چرا باید داخل حلقه دوباره <span class="en">cin &gt;&gt; x</span> بنویسیم؟</li>
+<li>اندیس اولین خانه یک آرایه چیست؟</li>
+<li>مواجهه‌ای شامل ۲۰ <span class="en">ppm</span> به مدت ۲ ساعت و ۵ <span class="en">ppm</span> به مدت ۶ ساعت داریم. مقدار <span class="en">TWA</span> چقدر است؟</li>
+<li>تراز ترکیبی دو منبع صدای ۸۰ دسی‌بلی تقریباً چقدر است؟</li>
+<li>تفاوت آرایه و بردار (<span class="en">vector</span>) در چیست؟</li>
+<li>پسوند <span class="en">.cpp</span>، <span class="en">.exe</span> و <span class="en">.csv</span> چه نوع فایلی هستند؟</li></ol>
+<h2 id="answers">پاسخ خودآزمایی و تمرین‌های منتخب</h2>
+<div class="ans"><b>خودآزمایی:</b> (۱) داده مواد خام است و اطلاعات نتیجه پردازش‌شده برای تصمیم‌گیری. (۲) کل کد منبع را به فایل اجرایی ترجمه می‌کند. (۳) <span class="en">=</span> انتساب و <span class="en">==</span> مقایسه است. (۴) ۳، چون هر دو عملوند صحیح‌اند. (۵) کامپایلر کل کد را یک‌جا ترجمه می‌کند و مفسر خط‌به‌خط اجرا می‌کند؛ <span class="en">C++</span> کامپایلری و <span class="en">Python</span> مفسری است. (۶) نگارشی (فراموشی <span class="en">;</span>)، زمان اجرا (تقسیم بر صفر)، منطقی (جواب غلط بدون پیام خطا). (۷) وگرنه مقدار شرط هیچ‌گاه تغییر نمی‌کند و حلقه بی‌نهایت می‌شود. (۸) صفر. (۹) (۲۰×۲ + ۵×۶) ÷ ۸ = ۷۰ ÷ ۸ = ۸٫۷۵ <span class="en">ppm</span>. (۱۰) حدود ۸۳ دسی‌بل (سه دسی‌بل بیشتر از یک منبع). (۱۱) آرایه اندازه ثابت دارد و بردار می‌تواند رشد کند. (۱۲) <span class="en">.cpp</span> کد منبع، <span class="en">.exe</span> فایل اجرایی، <span class="en">.csv</span> جدول داده.</div>
+<div class="ans"><b>تمرین فصل ۳ (شبه‌کد):</b> میانگین سه عدد: شروع ← <span class="en">a</span>، <span class="en">b</span>، <span class="en">c</span> را بخوان ← <span class="en">m</span> = (<span class="en">a+b+c</span>) ÷ ۳ ← <span class="en">m</span> را چاپ کن ← پایان. بررسی مدت مواجهه: شروع ← مدت مواجهه <span class="en">T</span> و مدت مجاز <span class="en">Tmax</span> را بخوان ← اگر <span class="en">T &gt; Tmax</span> «بیش از حد مجاز» را چاپ کن، وگرنه «در محدوده» ← پایان.</div>
+<div class="ans"><b>تمرین‌های فصل ۵ (قطعه کد):</b></div>
+<div class="code" data-lang="C++"><button onclick="cp(this)">کپی</button>// تمرین 2: سلسیوس به کلوین
+double c;
+cin &gt;&gt; c;
+cout &lt;&lt; "Kelvin = " &lt;&lt; c + 273.15 &lt;&lt; endl;
+
+// تمرین 3: جدول ضرب
+int n = 5;
+for (int i = 1; i &lt;= 10; i++)
+    cout &lt;&lt; n &lt;&lt; " x " &lt;&lt; i &lt;&lt; " = " &lt;&lt; n * i &lt;&lt; endl;
+
+// تمرین 4: بزرگ‌ترین دو عدد
+double maxOf(double a, double b) { return a &gt; b ? a : b; }
+
+// تمرین 6: کمینه آرایه
+double lux[5] = {320, 450, 280, 510, 300};
+double mn = lux[0];
+for (int i = 1; i &lt; 5; i++)
+    if (lux[i] &lt; mn) mn = lux[i];</div>
+<h2 id="webrefs">پیوست: منابع وب و ابزارها</h2>
+<p>این منابع رسمی و رایگان‌اند و در طول درس به آن‌ها ارجاع داده می‌شود. هرجا در جزوه به «مستندات رسمی» اشاره شده، همین منابع مقصود است.</p>
+<div class="tw"><table><tr><th>منبع</th><th>کاربرد</th><th>آدرس</th></tr>
+<tr><td><span class="en">cppreference</span></td><td>مرجع دقیق دستورها و کتابخانه‌های <span class="en">C++</span></td><td><span class="en">en.cppreference.com</span></td></tr>
+<tr><td><span class="en">LearnCpp</span></td><td>آموزش گام‌به‌گام و رایگان <span class="en">C++</span> برای مبتدیان</td><td><span class="en">www.learncpp.com</span></td></tr>
+<tr><td><span class="en">Standard C++ Foundation</span></td><td>اخبار و مرجع رسمی زبان <span class="en">C++</span></td><td><span class="en">isocpp.org</span></td></tr>
+<tr><td><span class="en">VS Code</span></td><td>دانلود ویرایشگر و راهنمای آن</td><td><span class="en">code.visualstudio.com</span><br/><span class="en">code.visualstudio.com/docs</span></td></tr>
+<tr><td><span class="en">MSYS2</span></td><td>نصب کامپایلر <span class="en">g++</span> در ویندوز</td><td><span class="en">www.msys2.org</span></td></tr>
+<tr><td><span class="en">Python</span></td><td>دانلود پایتون</td><td><span class="en">www.python.org/downloads</span></td></tr>
+<tr><td><span class="en">Python Docs</span></td><td>آموزش و مرجع رسمی <span class="en">Python</span></td><td><span class="en">docs.python.org/3/tutorial</span></td></tr></table></div>
+</main><footer>منابع: کتاب‌های معرفی‌شده در ابتدای جزوه و منابع وب این پیوست (<span class="en">cppreference.com</span>، <span class="en">code.visualstudio.com/docs</span>، <span class="en">msys2.org</span>، <span class="en">docs.python.org</span>).</footer>
+<script>
+function cp(b){
+var t=b.parentNode.cloneNode(true);var x=t.querySelector('button');if(x)t.removeChild(x);var d=t.querySelector('.dots');if(d)t.removeChild(d);
+var text=t.textContent;
+var done=function(){b.textContent='کپی شد';setTimeout(function(){b.textContent='کپی'},1500)};
+var failed=function(){b.textContent='کپی نشد';setTimeout(function(){b.textContent='کپی'},1500)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done).catch(failed);return;}
+var area=document.createElement('textarea');area.value=text;document.body.appendChild(area);area.select();
+try{document.execCommand('copy');done();}catch(e){failed();}
+area.remove();
+}
+(function(){
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+var KW={C:'int|double|float|char|bool|void|string|long|const|return|if|else|for|while|do|using|namespace|struct|true|false|vector|ofstream|ifstream|cin|cout|endl|fixed|left|setw|setprecision|pow|log10|getline|ios',
+P:'def|return|if|elif|else|for|in|while|with|as|import|from|print|input|float|int|range|sum|len|round|open|zip|True|False|None'};
+function hl(code,lang){
+  var py=lang==='Python',kw=py?KW.P:KW.C,cm=py?'#[^\\n]*':'\\/\\/[^\\n]*';
+  var re=new RegExp('('+cm+')|("(?:\\\\.|[^"\\\\\\n])*")|(^#include[^\\n]*)|(\\b\\d+\\.?\\d*\\b)|\\b('+kw+')\\b','gm');
+  var out='',last=0,m;
+  while((m=re.exec(code))){
+    if(m[0].length===0){re.lastIndex++;continue}
+    out+=esc(code.slice(last,m.index));
+    var c=m[1]?'cm':m[2]?'str':m[3]?'pp':m[4]?'num':'kw';
+    out+='<span class="'+c+'">'+esc(m[0])+'</span>';last=re.lastIndex;
+  }
+  return out+esc(code.slice(last));
+}
+document.querySelectorAll('.code').forEach(function(el){
+  var btn=el.querySelector('button'),txt='';
+  el.childNodes.forEach(function(n){if(n!==btn)txt+=n.textContent});
+  var lang=el.getAttribute('data-lang');
+  var body=lang==='Terminal'?esc(txt):hl(txt,lang);
+  el.innerHTML='<span class="dots"></span>'+(btn?btn.outerHTML:'')+body;
+});
+})();
+
+</script><a aria-label="بازگشت به بالا" class="totop" href="#top">↑</a>
+</body></html>
